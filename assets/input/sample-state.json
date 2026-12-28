@@ -1,0 +1,109 @@
+{
+  "gameId": "PIK10107",
+  "version": "1.0.0",
+  "seed": "PIK10107",
+  "turn": 1,
+  "active": "you",
+  "winner": null,
+  "endReason": null,
+  "playedThisTurn": 0,
+  "comboTriggered": false,
+  "reshuffles": {
+    "you": 0,
+    "rival": 0
+  },
+  "nextLogSeq": 4,
+  "log": [
+    {
+      "seq": 1,
+      "turn": 1,
+      "actor": "system",
+      "kind": "start",
+      "text": "牌局开始。种子：PIK10107。你（织星）先手。"
+    },
+    {
+      "seq": 2,
+      "turn": 1,
+      "actor": "system",
+      "kind": "turn",
+      "text": "第 1 回合 · 织星 的回合开始；灯芯 3/3。"
+    },
+    {
+      "seq": 3,
+      "turn": 1,
+      "actor": "you",
+      "kind": "draw",
+      "text": "织星 抽到：「千灯终幕」。"
+    }
+  ],
+  "players": {
+    "you": {
+      "hp": 30,
+      "maxHp": 30,
+      "shield": 0,
+      "sigil": 0,
+      "wick": 3,
+      "wickMax": 3,
+      "turns": 1,
+      "hand": [
+        "long_night_lamp",
+        "path_lamp",
+        "firefly_scout",
+        "star_spring",
+        "thousand_lanterns"
+      ],
+      "deck": [
+        "mirror_tide",
+        "candle_guard",
+        "spark_slash",
+        "spark_slash",
+        "thousand_lanterns",
+        "ignite_sigil",
+        "ignite_sigil",
+        "twin_moon",
+        "star_spring",
+        "candle_guard",
+        "long_night_lamp",
+        "firefly_scout",
+        "twin_moon",
+        "path_lamp",
+        "mirror_tide"
+      ],
+      "discard": []
+    },
+    "rival": {
+      "hp": 30,
+      "maxHp": 30,
+      "shield": 0,
+      "sigil": 0,
+      "wick": 3,
+      "wickMax": 3,
+      "turns": 0,
+      "hand": [
+        "twin_moon",
+        "path_lamp",
+        "firefly_scout",
+        "star_spring"
+      ],
+      "deck": [
+        "thousand_lanterns",
+        "ignite_sigil",
+        "spark_slash",
+        "thousand_lanterns",
+        "star_spring",
+        "long_night_lamp",
+        "long_night_lamp",
+        "spark_slash",
+        "candle_guard",
+        "firefly_scout",
+        "mirror_tide",
+        "ignite_sigil",
+        "mirror_tide",
+        "path_lamp",
+        "candle_guard",
+        "twin_moon"
+      ],
+      "discard": []
+    }
+  }
+}

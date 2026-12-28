@@ -1,0 +1,4 @@
+PIK10107 offline bundle verifier — internal evidence audit only
+reference files=5 bytes=54198
+
+RESULT: PASS — all 296 checks passed

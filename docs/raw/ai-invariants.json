@@ -1,0 +1,16 @@
+{
+  "node": "v26.15.1",
+  "invariantSeeds": 24,
+  "terminationSeeds": 120,
+  "outcomes": {
+    "you": 21,
+    "rival": 3,
+    "draw": 0
+  },
+  "endReasons": {
+    "ko": 120
+  },
+  "maxTurns": 10,
+  "minTurns": 5,
+  "distinctStates": 6
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="星灯牌局 PIK10107：原创二人回合制卡牌对战，抽牌、灯芯、护盾、星印与确定性潮影 AI。">
+  <meta name="theme-color" content="#080b16">
+  <title>星灯牌局 · STARLIGHT GAMBIT · PIK10107</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b16'/%3E%3Cpath d='M32 6l7 18 19 8-19 8-7 18-7-18-19-8 19-8z' fill='%23e8bb6b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#game">跳到牌桌</a>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <p class="eyebrow">PIK10107 · TACTICAL CARD DUEL</p>
+        <h1>星灯牌局 <span>STARLIGHT GAMBIT</span></h1>
+      </div>
+    </div>
+    <div class="top-actions" aria-label="牌局控制">
+      <label class="seedbox" for="seed-input">牌局种子
+        <input id="seed-input" type="text" value="PIK10107" maxlength="40" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="new-game" class="button button-quiet" type="button">新开牌局</button>
+      <button id="rules-open" class="button button-quiet" type="button">规则</button>
+    </div>
+  </header>
+
+  <main id="game" class="game">
+    <section class="duel-surface panel" aria-labelledby="turn-title">
+      <div class="duel-top">
+        <div class="duelist rival-brand">
+          <div class="crest rival-crest" aria-hidden="true">影</div>
+          <div>
+            <p class="eyebrow">RIVAL · 潮影</p>
+            <h2>潮影</h2>
+            <p class="small-note">规则相同的确定性对手</p>
+          </div>
+          <div class="hp-block" aria-label="潮影生命值">
+            <span>生命</span>
+            <strong id="rival-hp">30</strong><span class="hp-max"> / 30</span>
+          </div>
+        </div>
+        <div class="hp-track" role="progressbar" aria-label="潮影生命" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30" id="rival-hp-track">
+          <div id="rival-hp-bar" class="hp-fill rival-fill"></div>
+        </div>
+        <div class="status-line">
+          <span class="chip shield-chip">护盾 <b id="rival-shield">0</b></span>
+          <span class="chip sigil-chip">星印 <b id="rival-sigil">0</b></span>
+          <span class="chip wick-chip">灯芯 <b id="rival-wick">3 / 3</b></span>
+          <span class="chip count-chip">牌库 <b id="rival-deck">15</b></span>
+          <span class="chip count-chip">弃牌 <b id="rival-discard">0</b></span>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="rival-hand-wrap">
+          <div class="hand-caption"><span>潮影的手牌</span><b id="rival-hand-count">0</b></div>
+          <div id="rival-hand" class="rival-hand" aria-label="对手手牌背面"></div>
+        </div>
+
+        <div class="turn-banner" id="turn-banner">
+          <span id="turn-number">第 1 回合</span>
+          <h2 id="turn-title">轮到你出牌</h2>
+          <p id="turn-sub">选择一张灯芯足够的牌；灯芯每回合回满。</p>
+        </div>
+
+        <div id="last-event" class="last-event" aria-live="off">牌局准备就绪。</div>
+      </div>
+
+      <div class="duel-bottom">
+        <div class="status-line">
+          <span class="chip shield-chip">护盾 <b id="your-shield">0</b></span>
+          <span class="chip sigil-chip">星印 <b id="your-sigil">0</b></span>
+          <span class="chip wick-chip">灯芯 <b id="your-wick">3 / 3</b></span>
+          <span class="chip count-chip">牌库 <b id="your-deck">15</b></span>
+          <span class="chip count-chip">弃牌 <b id="your-discard">0</b></span>
+        </div>
+        <div class="hp-track" role="progressbar" aria-label="你的生命" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30" id="your-hp-track">
+          <div id="your-hp-bar" class="hp-fill your-fill"></div>
+        </div>
+        <div class="duelist your-brand">
+          <div class="crest your-crest" aria-hidden="true">织</div>
+          <div>
+            <p class="eyebrow">YOU · 织星</p>
+            <h2>织星</h2>
+            <p class="small-note">先手 · 守灯人</p>
+          </div>
+          <div class="hp-block" aria-label="织星生命值">
+            <span>生命</span>
+            <strong id="your-hp">30</strong><span class="hp-max"> / 30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="log-panel panel" aria-labelledby="log-title">
+      <div class="log-head">
+        <div>
+          <p class="eyebrow">BATTLE FEED</p>
+          <h2 id="log-title">回合日志</h2>
+        </div>
+        <span id="log-count" class="pill">0 条</span>
+      </div>
+      <ol id="log-list" class="log-list" tabindex="0" aria-label="可滚动的回合日志"></ol>
+    </aside>
+  </main>
+
+  <section class="hand-dock panel" aria-labelledby="hand-title">
+    <div class="hand-head">
+      <div>
+        <p class="eyebrow">YOUR HAND</p>
+        <h2 id="hand-title">你的手牌 <span class="muted" id="hand-count"></span></h2>
+      </div>
+      <p class="hand-help">点击牌即可打出。键盘：<kbd>1</kbd>–<kbd>0</kbd> 打出对应位置的牌，<kbd>E</kbd> 结束回合，<kbd>R</kbd> 新开同种子牌局。</p>
+      <button id="end-turn" class="button button-gold" type="button">结束回合</button>
+    </div>
+    <div id="hand" class="hand" role="group" aria-label="你的手牌"></div>
+    <p class="muted hand-note" id="hand-note">灯芯不足的牌会变暗；先出低费牌，留意第三张牌触发「三灯和鸣」。</p>
+  </section>
+
+  <footer class="site-footer">
+    <span>PIK10107 · 星灯牌局 v1.0.0</span>
+    <span>原创代码与文本 · 无外链 · 无追踪 · 种子可复现</span>
+  </footer>
+
+  <dialog id="rules-dialog" class="dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">FIELD MANUAL</p><h2>星灯牌局 · 规则速览</h2></div>
+      <button class="icon-button" type="button" data-close="rules-dialog" aria-label="关闭规则">×</button>
+    </div>
+    <div class="rules-grid">
+      <section><h3>目标</h3><p>把潮影的生命降到 0。你的生命降到 0 则告负。第 24 回合结束后按生命 → 护盾 → 星印裁决。</p></section>
+      <section><h3>灯芯</h3><p>每回合回满。首回合 3，第二次行动 4，第三次起 5。未用完不会保留。</p></section>
+      <section><h3>护盾</h3><p>先抵扣伤害，溢出才扣生命。到自己下个回合开始时，剩余护盾消退。</p></section>
+      <section><h3>星印</h3><p>通过萤巡、星泉积累；燃印、长夜灯、千灯终幕会消耗星印换取额外伤害。</p></section>
+      <section><h3>三灯和鸣</h3><p>每回合打出的第 3 张牌结算后，抽 1 张牌并获得 1 点护盾（每回合一次）。</p></section>
+      <section><h3>牌堆与确定性</h3><p>双方各 20 张牌，10 种牌各 2 张。种子决定洗牌与洗回；相同种子 + 相同操作得到相同牌局。</p></section>
+    </div>
+    <h3>十种牌</h3>
+    <div id="rules-cards" class="rules-cards"></div>
+    <p class="small-note">纯前端本地运行，无网络请求、无账户、无遥测。键盘可完成整局；支持 reduced-motion。</p>
+  </dialog>
+
+  <dialog id="result-dialog" class="dialog result-dialog">
+    <p class="eyebrow" id="result-kicker">STAGE CLEAR</p>
+    <h2 id="result-title">胜利</h2>
+    <p id="result-text" class="result-text"></p>
+    <dl id="result-stats" class="result-stats"></dl>
+    <div class="dialog-actions">
+      <button id="rematch" class="button button-gold" type="button">同种子再来一局</button>
+      <button class="button button-quiet" type="button" data-close="result-dialog">留在牌桌</button>
+    </div>
+  </dialog>
+
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Local caches / OS noise. The delivered reference is five committed static files.
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.tmp/
+tmp/
+*.log
+!docs/raw/*.txt
+!docs/raw/*.json
+
+# Do not commit credentials or local browser profiles from any environment.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+selenium-profile/
+playwright-report/
+test-results/
+node_modules/

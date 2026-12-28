@@ -1,0 +1,11 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  background: #080b16;
+  color: #edf1ff;
+}
+body { margin: 0 auto; max-width: 70rem; padding: 2rem 1rem; }
+h1 { color: #f5cc78; letter-spacing: .06em; }
+.hint { max-width: 60rem; color: #aab6d5; line-height: 1.7; }
+code { color: #ffde9e; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; } }

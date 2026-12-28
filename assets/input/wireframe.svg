@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" role="img" aria-labelledby="t d">
+  <title id="t">星灯牌局 · 输入线框参考 PIK10107</title>
+  <desc id="d">深蓝底色上的桌面线框：顶部为标题和牌局控制，中间左侧是敌我双方状态与当前回合，右侧是日志，底部是手牌区和结束回合按钮。</desc>
+  <rect width="1400" height="1000" fill="#080b16"/>
+  <g font-family="Segoe UI, sans-serif" fill="#e7dcbf">
+    <rect x="24" y="22" width="54" height="54" rx="14" fill="#e8bb6b"/>
+    <text x="92" y="46" font-size="20" font-weight="700">星灯牌局 <tspan font-size="12" fill="#8f99bd">STARLIGHT GAMBIT</tspan></text>
+    <text x="93" y="68" font-size="12" fill="#8f99bd">PIK10107 · TACTICAL CARD DUEL</text>
+    <rect x="1010" y="28" width="160" height="42" rx="20" fill="#11182d" stroke="#3a466a"/>
+    <text x="1032" y="55" font-size="16">种子：PIK10107</text>
+    <rect x="1182" y="28" width="75" height="42" rx="20" fill="#11182d" stroke="#3a466a"/>
+    <text x="1195" y="55" font-size="16">新开牌局</text>
+    <rect x="1270" y="28" width="80" height="42" rx="20" fill="#11182d" stroke="#3a466a"/>
+    <text x="1293" y="55" font-size="16">规则</text>
+
+    <rect x="24" y="100" width="1014" height="492" rx="18" fill="#0e1427" stroke="#344367" stroke-width="2"/>
+    <text x="58" y="144" font-size="16" fill="#e8bb6b" font-weight="700">RIVAL · 潮影</text>
+    <text x="58" y="180" font-size="30">潮影</text>
+    <text x="884" y="174" font-size="24">生命 30 / 30</text>
+    <rect x="58" y="197" width="940" height="8" rx="4" fill="#34cbd2"/>
+    <text x="58" y="232" font-size="16" fill="#94a1c7">护盾 0 · 星印 0 · 灯芯 3/3 · 牌库 16 · 弃牌 0</text>
+    <rect x="360" y="260" width="315" height="20" rx="5" fill="#1b2945" stroke="#55718e"/>
+    <text x="477" y="276" font-size="12" text-anchor="middle">潮影的手牌：4 张牌背</text>
+
+    <rect x="273" y="310" width="490" height="154" rx="14" fill="#121c37" stroke="#536484"/>
+    <text x="518" y="343" font-size="13" text-anchor="middle" fill="#e7dcbf">第 1 回合 · 你的行动</text>
+    <text x="518" y="392" font-size="34" font-weight="700" text-anchor="middle">轮到你出牌</text>
+    <text x="518" y="426" font-size="15" text-anchor="middle" fill="#aab6d8">选择一张灯芯足够的牌；第三张触发「三灯和鸣」</text>
+    <rect x="241" y="477" width="554" height="40" rx="10" fill="#0b1020" stroke="#2b3655"/>
+    <text x="518" y="503" font-size="14" text-anchor="middle" fill="#c6d1ee">最近事件：织星抽到「千灯终幕」。</text>
+
+    <text x="58" y="541" font-size="16" fill="#94a1c7">护盾 0 · 星印 0 · 灯芯 3/3 · 牌库 15 · 弃牌 0</text>
+    <rect x="58" y="551" width="940" height="8" rx="4" fill="#e8bb6b"/>
+    <text x="58" y="591" font-size="30">织星</text>
+    <text x="884" y="591" font-size="24">生命 30 / 30</text>
+    <text x="58" y="612" font-size="13" fill="#8f99bd">YOU · 守灯人 · 先手</text>
+
+    <rect x="1062" y="100" width="314" height="492" rx="18" fill="#0e1427" stroke="#344367" stroke-width="2"/>
+    <text x="1088" y="140" font-size="23" font-weight="700">回合日志</text>
+    <text x="1292" y="138" font-size="13" fill="#7f8eb8">3 条</text>
+    <rect x="1086" y="166" width="264" height="1" fill="#344367"/>
+    <text x="1088" y="199" font-size="14">牌局开始。种子 PIK10107...</text>
+    <text x="1088" y="238" font-size="14">第 1 回合 · 织星的回合开始...</text>
+    <text x="1088" y="277" font-size="14">织星抽到：「千灯终幕」。</text>
+
+    <rect x="24" y="612" width="1352" height="326" rx="18" fill="#0e1427" stroke="#344367" stroke-width="2"/>
+    <text x="56" y="656" font-size="24" font-weight="700">你的手牌（5 张）</text>
+    <text x="56" y="688" font-size="15" fill="#aab6d8">点击牌即可打出 · 1–0 出牌 · E 结束回合 · R 同种子重开</text>
+    <rect x="1210" y="626" width="132" height="45" rx="22" fill="#e8bb6b"/>
+    <text x="1276" y="656" font-size="16" font-weight="700" fill="#211a0a" text-anchor="middle">结束回合</text>
+
+    <g stroke-width="2">
+      <rect x="220" y="730" width="162" height="180" rx="14" fill="#222038" stroke="#c49354"/>
+      <rect x="395" y="730" width="162" height="180" rx="14" fill="#151d3d" stroke="#737acb"/>
+      <rect x="570" y="730" width="162" height="180" rx="14" fill="#1d2630" stroke="#baa15c"/>
+      <rect x="745" y="730" width="162" height="180" rx="14" fill="#2a222d" stroke="#bc8a63"/>
+      <rect x="920" y="730" width="162" height="180" rx="14" fill="#1a1a24" stroke="#7a6c54"/>
+    </g>
+    <g font-size="27" text-anchor="middle" font-weight="700">
+      <text x="301" y="787">夜</text><text x="476" y="787">引</text><text x="651" y="787">萤</text><text x="826" y="787">泉</text><text x="1001" y="787">终</text>
+    </g>
+    <g font-size="18" text-anchor="middle">
+      <text x="301" y="830">长夜灯</text><text x="476" y="830">引灯</text><text x="651" y="830">萤巡</text><text x="826" y="830">星泉</text><text x="1001" y="830">千灯终幕</text>
+    </g>
+    <g font-size="13" text-anchor="middle" fill="#bcc6e5">
+      <text x="301" y="866">3 灯芯 · 攻击/星印</text><text x="476" y="866">0 灯芯 · 技能</text><text x="651" y="866">1 灯芯 · 攻击/星印</text>
+      <text x="826" y="866">1 灯芯 · 星印</text><text x="1001" y="866">4 灯芯 · 终结</text>
+      <text x="301" y="898">9 伤，若星印≥1 再 +4</text><text x="476" y="898">抽 1 张牌</text><text x="651" y="898">3 伤，获 1 星印</text>
+      <text x="826" y="898">获 2 星印</text><text x="1001" y="898">消耗全部星印，10+3×</text>
+    </g>
+    <text x="476" y="955" font-size="13" fill="#7f8db4">… 下半部手牌由实现者补全；此线框只表达层级与比例，不是最终视觉。</text>
+    <text x="24" y="977" font-size="12" fill="#5c698c">原创线框参考 · CC0 1.0 · 参见 ../../task.md 阶段 2/3 与 ../../rubric.md</text>
+  </g>
+</svg>

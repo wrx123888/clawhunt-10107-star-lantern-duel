@@ -1,0 +1,355 @@
+{
+  "schema": "clawhunt.internal.evidence-index.v1",
+  "task": "PIK10107",
+  "version": "1.0.0",
+  "note": "Author-produced internal evidence index; paths are relative to the package root. Not a platform acceptance record.",
+  "entries": [
+    {
+      "id": "EV-TASK",
+      "claim": "三阶段原始需求与范围外事项",
+      "paths": [
+        "task.md"
+      ],
+      "sha256": {
+        "task.md": "7f99b1152bcbb615e5a1b271af5128887bb83d964f602a9a58dfc5d752823ad7"
+      }
+    },
+    {
+      "id": "EV-INP-01",
+      "claim": "设计委托 brief 与输入素材说明",
+      "paths": [
+        "assets/input/commission.md",
+        "assets/input/README.md"
+      ],
+      "sha256": {
+        "assets/input/commission.md": "c9e64113199cece8770afd36a1ff897f1d2744cd224bb936e6f82219a6529425",
+        "assets/input/README.md": "98567909559ec84f9b7d7780fc2f606004356bec36f2989e451c0ab7ad48325f"
+      }
+    },
+    {
+      "id": "EV-INP-02",
+      "claim": "十张牌最终数据表",
+      "paths": [
+        "assets/input/card-sheet.csv"
+      ],
+      "sha256": {
+        "assets/input/card-sheet.csv": "3f39542277833912bfbd29941139923174ed7f27550e40ef3889294c5466d4c4"
+      }
+    },
+    {
+      "id": "EV-INP-03",
+      "claim": "线框图和最终布局",
+      "paths": [
+        "assets/input/wireframe.svg"
+      ],
+      "sha256": {
+        "assets/input/wireframe.svg": "65c1eef068600ba238ac1bbcefd1b8d7b11affc08677bd6f757ec7c5f2076be8"
+      }
+    },
+    {
+      "id": "EV-INP-04",
+      "claim": "牌堆规则、24回合状态与状态样例",
+      "paths": [
+        "assets/input/deck-and-states.md",
+        "assets/input/sample-state.json"
+      ],
+      "sha256": {
+        "assets/input/deck-and-states.md": "7e2230d8d35f29d31d08454c8658302593fa00959a2d33c3a09d2f6dcce6fbd8",
+        "assets/input/sample-state.json": "cd8cfc599498c73e80a1b2abbb1b0ffb2b9207f59bee8d079260269be8fec669"
+      }
+    },
+    {
+      "id": "EV-INP-05",
+      "claim": "三轮试玩记录、增补需求和设计修订",
+      "paths": [
+        "assets/input/playtest-notes.md",
+        "docs/design-revisions.md"
+      ],
+      "sha256": {
+        "assets/input/playtest-notes.md": "e3aedfebeb3554e7df380c0b50f591916dce605de7a0d867682689d63312821d",
+        "docs/design-revisions.md": "fcf03b6da35027d87b42e0a6471abfdf17c77147eb2492ac62277181d62de692"
+      }
+    },
+    {
+      "id": "EV-REF-01",
+      "claim": "可运行参考成品的五个静态文件",
+      "paths": [
+        "reference/index.html",
+        "reference/styles.css",
+        "reference/js/core.js",
+        "reference/js/ai.js",
+        "reference/js/app.js"
+      ],
+      "sha256": {
+        "reference/index.html": "476ba54fda99a3438c852ed59f8159af068e0320211d822c3da26b9ed6afeed6",
+        "reference/styles.css": "ee10d9e955fe89876b013b2aeacb4e41b27399512f9e9f8ad1225c6f9858ad73",
+        "reference/js/core.js": "b9d1418495099afb869221a154a15d271ba954083062c5db2af76f44a4f4ae1e",
+        "reference/js/ai.js": "66ae8c5b1e930aa1462984799132b0c1b9194d1c2973a5d21c42737a4dee4820",
+        "reference/js/app.js": "5f7fcf34df6f96b7c2ef7dfcdcb60afeca2d758118431d0287e7b9ca450dcbef"
+      }
+    },
+    {
+      "id": "EV-REF-02",
+      "claim": "参考成品的运行、规则与导入接口说明",
+      "paths": [
+        "docs/reference-guide.md"
+      ],
+      "sha256": {
+        "docs/reference-guide.md": "544c6cddc2ce3b01b4e89ba3220a5afdfb74d73dfbc8e6c17d30a66f72609b4b"
+      }
+    },
+    {
+      "id": "EV-RUBRIC",
+      "claim": "PAIK/卡牌对战题验收标准（100分二元表）",
+      "paths": [
+        "rubric.md"
+      ],
+      "sha256": {
+        "rubric.md": "c61fd3b931c45b313b060a7fad4c4de9fced914f7478442410a7db446849cbde"
+      }
+    },
+    {
+      "id": "EV-AC",
+      "claim": "平台5条验收标准↔交付物↔自评映射",
+      "paths": [
+        "acceptance-matrix.md"
+      ],
+      "sha256": {
+        "acceptance-matrix.md": "39a64cd43b68acbfc242c01289f246787519ea36bb7348e17a16994ace377a88"
+      }
+    },
+    {
+      "id": "EV-REVIEW",
+      "claim": "作者自评27项评分记录与报告（非平台验收）",
+      "paths": [
+        "review/scores.json",
+        "review/report.md"
+      ],
+      "sha256": {
+        "review/scores.json": "cd5a4e597fc36c8c12c870591f7e2166b53764beb35b51efa2f8a4a761899670",
+        "review/report.md": "bf7e5a936b8e84ff4dc6f540e07830bd66d261c65a2f9aeafd8c90458b551f23"
+      }
+    },
+    {
+      "id": "EV-TEST-01",
+      "claim": "规则与 AI 的 Node 单元测试源码",
+      "paths": [
+        "tests/core.test.mjs",
+        "tests/ai.test.mjs",
+        "tests/stats.mjs"
+      ],
+      "sha256": {
+        "tests/core.test.mjs": "6ce2e0f768e4c6cc66a2205923fce4326a53883b2f374adc4e29191fba2b4ce3",
+        "tests/ai.test.mjs": "272a4eaf0b7ccfb7f9f6df59b3604b04aef8fea5f24cda7891c386ebcaf98126",
+        "tests/stats.mjs": "018949d98e8c15ee1bc15177513d74bc9cbe74a1d659c0552a23ce8a57ecfc3c"
+      }
+    },
+    {
+      "id": "EV-TEST-02",
+      "claim": "Playwright 真实 Chrome UI 冒烟源码",
+      "paths": [
+        "tests/ui_smoke.py"
+      ],
+      "sha256": {
+        "tests/ui_smoke.py": "0a856526821de424191c1230101439733a9b93927401fa3c4be7b488b75d38da"
+      }
+    },
+    {
+      "id": "EV-RAW-01",
+      "claim": "Node 22 原始 TAP：22 tests 22 pass 0 fail exit0",
+      "paths": [
+        "docs/raw/node-tests-node22.txt"
+      ],
+      "sha256": {
+        "docs/raw/node-tests-node22.txt": "599d82075b560f5bcf6d5b7ed8348428e83d58c58a33965b302c24ec2ef9f86c"
+      }
+    },
+    {
+      "id": "EV-RAW-02",
+      "claim": "Node 26 原始 TAP：22 tests 22 pass 0 fail exit0",
+      "paths": [
+        "docs/raw/node-tests.txt"
+      ],
+      "sha256": {
+        "docs/raw/node-tests.txt": "600d5490fb03ba56d81361e99db8ba56b1168705f62ea2200d9efcb6046c951e"
+      }
+    },
+    {
+      "id": "EV-RAW-03",
+      "claim": "UI 24/24 checks PASS JSON：无 page/console error",
+      "paths": [
+        "docs/raw/ui-smoke.json"
+      ],
+      "sha256": {
+        "docs/raw/ui-smoke.json": "45fd642d71d1fb0e1e7985241c1ce5aa77672a82cae37034648b17c9037858a5"
+      }
+    },
+    {
+      "id": "EV-RAW-04",
+      "claim": "24/120 种子确定性、终止和结果统计",
+      "paths": [
+        "docs/raw/ai-invariants.json"
+      ],
+      "sha256": {
+        "docs/raw/ai-invariants.json": "1dd86827d407b7745e0001a2f3e7cde23f435aef1f93fba6739ee2a1104e5f0e"
+      }
+    },
+    {
+      "id": "EV-SHOT-01",
+      "claim": "桌面初始牌桌实拍",
+      "paths": [
+        "docs/raw/screenshots/01-start.png"
+      ],
+      "sha256": {
+        "docs/raw/screenshots/01-start.png": "089e591479a0f9c236004dba6b7fbca1ac5feaef3bbd9efca3acb8dc8f1c6a48"
+      }
+    },
+    {
+      "id": "EV-SHOT-02",
+      "claim": "规则对话框（十张牌）实拍",
+      "paths": [
+        "docs/raw/screenshots/02-rules.png"
+      ],
+      "sha256": {
+        "docs/raw/screenshots/02-rules.png": "438cdc4ab474f60e3b0142bc91a4325a44af79a61ffd23fdbe98dcc00775a7db"
+      }
+    },
+    {
+      "id": "EV-SHOT-03",
+      "claim": "seed-1 开局实拍（玩家胜路径）",
+      "paths": [
+        "docs/raw/screenshots/03-opening-seed-1.png"
+      ],
+      "sha256": {
+        "docs/raw/screenshots/03-opening-seed-1.png": "563b0d57f399fa1fc8eebcf6096e4204de9bccbb664117c3f5bfdfa12147b01d"
+      }
+    },
+    {
+      "id": "EV-SHOT-04",
+      "claim": "中盘对局/护盾星印灯芯状态实拍",
+      "paths": [
+        "docs/raw/screenshots/04-mid-duel.png"
+      ],
+      "sha256": {
+        "docs/raw/screenshots/04-mid-duel.png": "00653d8d0f0aa7cfdaf384c991f9248cdd4336a8180fce3475965b632e560fc9"
+      }
+    },
+    {
+      "id": "EV-SHOT-05",
+      "claim": "胜利/结算结果对话框实拍",
+      "paths": [
+        "docs/raw/screenshots/05-victory.png"
+      ],
+      "sha256": {
+        "docs/raw/screenshots/05-victory.png": "1f2b9915a6775b22f177d0bb5509ac1444b3b07630d074d87b524b225b1c6f46"
+      }
+    },
+    {
+      "id": "EV-SHOT-06",
+      "claim": "败局/结算结果对话框实拍",
+      "paths": [
+        "docs/raw/screenshots/06-defeat.png"
+      ],
+      "sha256": {
+        "docs/raw/screenshots/06-defeat.png": "80520a932b0c3dd8fdd673cb613004c23908df777640dac59d88a01e091b7acb"
+      }
+    },
+    {
+      "id": "EV-SHOT-07",
+      "claim": "390×844 移动端竖屏实拍",
+      "paths": [
+        "docs/raw/screenshots/07-mobile.png"
+      ],
+      "sha256": {
+        "docs/raw/screenshots/07-mobile.png": "04341a9ec3604407b8bcb3253f1848d177187fe32e446cd3aae8000ed12cb43d"
+      }
+    },
+    {
+      "id": "EV-DEV",
+      "claim": "AI 开发轨迹（可核验动作，无隐藏思维链）",
+      "paths": [
+        "docs/ai-development-trace.md"
+      ],
+      "sha256": {
+        "docs/ai-development-trace.md": "8548408b93ede0448eac714381973f9e59bbd623839fcb7068ae3598cc208bab"
+      }
+    },
+    {
+      "id": "EV-VERIFY",
+      "claim": "环境、命令、实测结果和复现步骤",
+      "paths": [
+        "docs/verification.md",
+        "docs/raw/verify-bundle.txt"
+      ],
+      "sha256": {
+        "docs/verification.md": "6c96d2e52e6b4c3c0bf70a41236c9f888bcb4314ca5e50ffc0de7fc437865253",
+        "docs/raw/verify-bundle.txt": "8ba0c1d339b49fa89f2f3a590a65a9fd848e355949abc2d8cf8d4e49a9da4770"
+      }
+    },
+    {
+      "id": "EV-TOOLS",
+      "claim": "离线清单/验证/索引生成工具",
+      "paths": [
+        "tools/verify_bundle.py",
+        "tools/make_manifest.py",
+        "tools/make_evidence_index.py"
+      ],
+      "sha256": {
+        "tools/verify_bundle.py": "82dd4be8364c61c2cf50ddbff122f99becc7aed3b437ecae4af4b610d1b6814d",
+        "tools/make_manifest.py": "6f5971aa3378bdd25fcf5a203c1b8485f33afbe7fcce45bd19b6226eb4dd732f",
+        "tools/make_evidence_index.py": "e133c69ad22ce62ffb31951733174e1b9d3b7761474596411e70fbededc36882"
+      }
+    },
+    {
+      "id": "EV-SRC",
+      "claim": "逐文件来源、许可证和哈希；代码MIT/文档CC0",
+      "paths": [
+        "SOURCES.md",
+        "LICENSE"
+      ],
+      "sha256": {
+        "LICENSE": "8ec60482d74899d52dcb3355b4c2f02182fed4f38d09359f9e8bbe2ba49a6a40"
+      }
+    },
+    {
+      "id": "EV-MANIFEST",
+      "claim": "全包 SHA-256 清单",
+      "paths": [
+        "MANIFEST.sha256"
+      ],
+      "sha256": {}
+    },
+    {
+      "id": "EV-STARTER",
+      "claim": "可选空白 starter（不是参考实现）",
+      "paths": [
+        "starter/index.html",
+        "starter/styles.css",
+        "starter/README.md",
+        "starter/js/core.js",
+        "starter/js/ai.js",
+        "starter/js/app.js"
+      ],
+      "sha256": {
+        "starter/index.html": "f3f15fc0597817d0a213cf325e51b48f74022f4a41e6313512fd0d41dddc8321",
+        "starter/styles.css": "4ec18490d195f2e1119683f98e07b7d0768debdd1549812297cf3f05747580e6",
+        "starter/README.md": "aece95292125d3a8384badc64c934aadb7e5759c2b7f539a9fa06f4bd67c02bc",
+        "starter/js/core.js": "021c925fefbedfe2f56bfeaf4a09cbbe676a83a27ceddd90739d722b8fcddfb8",
+        "starter/js/ai.js": "1b722584e0cbf6701a15e3ad0366512bc909fb30f62e7dde6878987e442ec814",
+        "starter/js/app.js": "6f0521fecc72afe3bf7db134d95312accb289a0dc67d23c7ebdf533a17d818ea"
+      }
+    },
+    {
+      "id": "EV-PKG",
+      "claim": "测试/统计入口和包元数据",
+      "paths": [
+        "package.json",
+        ".gitignore"
+      ],
+      "sha256": {
+        "package.json": "c26e56296c78c6900cf01d4d393fd036608f8a9b55ee1da337b268cf93594403",
+        ".gitignore": "fd1fd0afce1433e12a815e4be883769d2c326a9a9c52eae2ae2d6f736e057f51"
+      }
+    }
+  ]
+}

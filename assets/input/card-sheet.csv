@@ -1,0 +1,11 @@
+id,name,cost,kind,glyph,text
+spark_slash,星屑斩,1,攻击,✦,造成 4 点伤害。
+candle_guard,烛鳞守,1,护盾,盾,获得 4 点护盾。
+firefly_scout,萤巡,1,攻击 · 星印,萤,造成 3 点伤害，获得 1 枚星印。
+path_lamp,引灯,0,技能,引,抽 1 张牌。
+twin_moon,双月回响,2,攻击,月,造成 4 点伤害两次。
+mirror_tide,镜潮护幕,2,护盾,镜,获得 8 点护盾。
+star_spring,星泉,1,星印,泉,获得 2 枚星印。
+ignite_sigil,燃印,1,攻击 · 星印,燃,造成 3 点伤害。若星印≥2，消耗 2 枚星印并额外造成 6 点伤害。
+long_night_lamp,长夜灯,3,攻击 · 星印,夜,造成 9 点伤害。若星印≥1，消耗 1 枚星印并额外造成 4 点伤害。
+thousand_lanterns,千灯终幕,4,终结 · 星印,终,消耗全部星印，造成 10 + 星印数×3 点伤害。

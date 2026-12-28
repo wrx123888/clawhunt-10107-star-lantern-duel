@@ -1,0 +1,179 @@
+{
+  "verified_at": "2026-12-28T22:18:53.051960+08:00",
+  "url": "http://127.0.0.1:8765",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewport": "1440x1040 desktop; 390x844 mobile",
+  "checks": [
+    {
+      "name": "initial-state",
+      "ok": true,
+      "detail": {
+        "seed": "PIK10107",
+        "turn": 1
+      }
+    },
+    {
+      "name": "initial-deal",
+      "ok": true,
+      "detail": "five cards in hand, four card backs for rival"
+    },
+    {
+      "name": "turn-banner",
+      "ok": true,
+      "detail": "turn banner is visible"
+    },
+    {
+      "name": "initial-hp",
+      "ok": true,
+      "detail": "both health values are 30"
+    },
+    {
+      "name": "rules-dialog",
+      "ok": true,
+      "detail": "rules dialog renders all ten cards"
+    },
+    {
+      "name": "rules-close",
+      "ok": true,
+      "detail": "rules dialog closes"
+    },
+    {
+      "name": "victory",
+      "ok": true,
+      "detail": {
+        "turn": 5,
+        "hp": [
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "name": "victory-title",
+      "ok": true,
+      "detail": "victory dialog shows 胜利"
+    },
+    {
+      "name": "victory-stats",
+      "ok": true,
+      "detail": "result dialog contains six stats"
+    },
+    {
+      "name": "battle-log",
+      "ok": true,
+      "detail": "battle log has entries"
+    },
+    {
+      "name": "battle-log-last",
+      "ok": true,
+      "detail": "last log entry has text"
+    },
+    {
+      "name": "rematch",
+      "ok": true,
+      "detail": {
+        "seed": "seed-1"
+      }
+    },
+    {
+      "name": "rematch-dialog",
+      "ok": true,
+      "detail": "rematch closes the result dialog"
+    },
+    {
+      "name": "new-game",
+      "ok": true,
+      "detail": {
+        "seed": "ui-smoke-new"
+      }
+    },
+    {
+      "name": "keyboard-card",
+      "ok": true,
+      "detail": {
+        "played": 1
+      }
+    },
+    {
+      "name": "keyboard-end-turn",
+      "ok": true,
+      "detail": {
+        "active": "rival"
+      }
+    },
+    {
+      "name": "ai-locked",
+      "ok": true,
+      "detail": "end-turn is disabled while the AI acts"
+    },
+    {
+      "name": "ai-return",
+      "ok": true,
+      "detail": {
+        "turn": 3,
+        "winner": null
+      }
+    },
+    {
+      "name": "defeat-path",
+      "ok": true,
+      "detail": {
+        "winner": "rival",
+        "turn": 10
+      }
+    },
+    {
+      "name": "defeat-dialog",
+      "ok": true,
+      "detail": "defeat/draw dialog opens"
+    },
+    {
+      "name": "mobile-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "local-only",
+      "ok": true,
+      "detail": {
+        "external": []
+      }
+    },
+    {
+      "name": "page-errors",
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "console-errors",
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    }
+  ],
+  "console_errors": [],
+  "console_warnings": [],
+  "page_errors": [],
+  "requests": [
+    "http://127.0.0.1:8765/",
+    "http://127.0.0.1:8765/js/ai.js",
+    "http://127.0.0.1:8765/js/app.js",
+    "http://127.0.0.1:8765/js/core.js",
+    "http://127.0.0.1:8765/styles.css"
+  ],
+  "screenshots": [
+    "docs/raw/screenshots/01-start.png",
+    "docs/raw/screenshots/02-rules.png",
+    "docs/raw/screenshots/03-opening-seed-1.png",
+    "docs/raw/screenshots/04-mid-duel.png",
+    "docs/raw/screenshots/05-victory.png",
+    "docs/raw/screenshots/06-defeat.png",
+    "docs/raw/screenshots/07-mobile.png"
+  ],
+  "result": "PASS"
+}

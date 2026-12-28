@@ -1,0 +1,11 @@
+{
+  "name": "pik10107-star-lantern-duel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PIK10107 星灯牌局 — deterministic, dependency-free card duel reference implementation",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs tests/ai.test.mjs",
+    "stats": "node tests/stats.mjs"
+  }
+}

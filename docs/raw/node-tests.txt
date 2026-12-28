@@ -1,0 +1,33 @@
+COMMAND: node --test tests/core.test.mjs tests/ai.test.mjs
+NODE: v26.15.1
+EXIT_CODE: 0
+✔ AI uses only legal moves and returns null without a legal/turn state (1.8997ms)
+✔ chooseAction maximizes one-ply score and breaks ties by lowest hand index (0.2582ms)
+✔ scoreAfter prefers its own win, rejects a loss, and avoids a draw (0.1747ms)
+✔ AI takes a lethal play and leaves the active side/winner consistent (0.4261ms)
+✔ runAiTurn throws if asked to move on the wrong turn (0.2936ms)
+✔ AI-vs-AI games are deterministic per seed, varied across seeds, and respect invariants (25.0942ms)
+✔ simulated AI games terminate before the guard limit across 120 seeds (59.8063ms)
+✔ metadata and the canonical 20-card deck recipe are exported (0.8786ms)
+✔ createGame is deterministic, starts with the player's turn, and deals five/ four cards (1.2851ms)
+✔ isPlayable and playableIndices enforce turn, game over, hand bounds and wick (0.168ms)
+✔ playCard rejects illegal moves without mutating the state (0.3937ms)
+✔ spark_slash deals 4, pays 1 wick, and respects shield (0.1919ms)
+✔ candle_guard and mirror_tide grant shield; shield is zeroed at the owner's next turn start (0.0828ms)
+✔ firefly_scout, star_spring and the two conditional sigil attacks follow their text (0.0693ms)
+✔ ignite and long_night only consume sigils when their condition is met (0.3909ms)
+✔ thousand_lanterns spends every sigil and scales damage (0.1305ms)
+✔ twin_moon hits twice, stops after a KO, and does not overshoot damage (0.1068ms)
+✔ path_lamp draws from the deck and the third card of a turn triggers the lantern combo once (0.0901ms)
+✔ turn progression raises wick cap 3 -> 4 -> 5, redraws one, and alternates active players (0.0558ms)
+✔ endTurn resolves the turn cap by hp, then shield, then sigil, then draw (0.1302ms)
+✔ ending a won game is a no-op and describeWinner reports ongoing games (0.0228ms)
+✔ deck reshuffles deterministically when exhausted and conserves all 20 cards per player (0.0623ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.8863

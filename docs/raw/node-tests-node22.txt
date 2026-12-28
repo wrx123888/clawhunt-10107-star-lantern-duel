@@ -1,0 +1,145 @@
+COMMAND: node --test tests/core.test.mjs tests/ai.test.mjs
+NODE: v22.24.0
+EXIT_CODE: 0
+TAP version 13
+# Subtest: AI uses only legal moves and returns null without a legal/turn state
+ok 1 - AI uses only legal moves and returns null without a legal/turn state
+  ---
+  duration_ms: 2.0681
+  type: 'test'
+  ...
+# Subtest: chooseAction maximizes one-ply score and breaks ties by lowest hand index
+ok 2 - chooseAction maximizes one-ply score and breaks ties by lowest hand index
+  ---
+  duration_ms: 0.7344
+  type: 'test'
+  ...
+# Subtest: scoreAfter prefers its own win, rejects a loss, and avoids a draw
+ok 3 - scoreAfter prefers its own win, rejects a loss, and avoids a draw
+  ---
+  duration_ms: 0.152
+  type: 'test'
+  ...
+# Subtest: AI takes a lethal play and leaves the active side/winner consistent
+ok 4 - AI takes a lethal play and leaves the active side/winner consistent
+  ---
+  duration_ms: 0.1553
+  type: 'test'
+  ...
+# Subtest: runAiTurn throws if asked to move on the wrong turn
+ok 5 - runAiTurn throws if asked to move on the wrong turn
+  ---
+  duration_ms: 0.2823
+  type: 'test'
+  ...
+# Subtest: AI-vs-AI games are deterministic per seed, varied across seeds, and respect invariants
+ok 6 - AI-vs-AI games are deterministic per seed, varied across seeds, and respect invariants
+  ---
+  duration_ms: 41.0274
+  type: 'test'
+  ...
+# Subtest: simulated AI games terminate before the guard limit across 120 seeds
+ok 7 - simulated AI games terminate before the guard limit across 120 seeds
+  ---
+  duration_ms: 103.802
+  type: 'test'
+  ...
+# Subtest: metadata and the canonical 20-card deck recipe are exported
+ok 8 - metadata and the canonical 20-card deck recipe are exported
+  ---
+  duration_ms: 0.6868
+  type: 'test'
+  ...
+# Subtest: createGame is deterministic, starts with the player's turn, and deals five/ four cards
+ok 9 - createGame is deterministic, starts with the player's turn, and deals five/ four cards
+  ---
+  duration_ms: 1.2875
+  type: 'test'
+  ...
+# Subtest: isPlayable and playableIndices enforce turn, game over, hand bounds and wick
+ok 10 - isPlayable and playableIndices enforce turn, game over, hand bounds and wick
+  ---
+  duration_ms: 0.2243
+  type: 'test'
+  ...
+# Subtest: playCard rejects illegal moves without mutating the state
+ok 11 - playCard rejects illegal moves without mutating the state
+  ---
+  duration_ms: 0.3973
+  type: 'test'
+  ...
+# Subtest: spark_slash deals 4, pays 1 wick, and respects shield
+ok 12 - spark_slash deals 4, pays 1 wick, and respects shield
+  ---
+  duration_ms: 0.689
+  type: 'test'
+  ...
+# Subtest: candle_guard and mirror_tide grant shield; shield is zeroed at the owner's next turn start
+ok 13 - candle_guard and mirror_tide grant shield; shield is zeroed at the owner's next turn start
+  ---
+  duration_ms: 0.1498
+  type: 'test'
+  ...
+# Subtest: firefly_scout, star_spring and the two conditional sigil attacks follow their text
+ok 14 - firefly_scout, star_spring and the two conditional sigil attacks follow their text
+  ---
+  duration_ms: 0.1212
+  type: 'test'
+  ...
+# Subtest: ignite and long_night only consume sigils when their condition is met
+ok 15 - ignite and long_night only consume sigils when their condition is met
+  ---
+  duration_ms: 0.241
+  type: 'test'
+  ...
+# Subtest: thousand_lanterns spends every sigil and scales damage
+ok 16 - thousand_lanterns spends every sigil and scales damage
+  ---
+  duration_ms: 0.2898
+  type: 'test'
+  ...
+# Subtest: twin_moon hits twice, stops after a KO, and does not overshoot damage
+ok 17 - twin_moon hits twice, stops after a KO, and does not overshoot damage
+  ---
+  duration_ms: 0.2923
+  type: 'test'
+  ...
+# Subtest: path_lamp draws from the deck and the third card of a turn triggers the lantern combo once
+ok 18 - path_lamp draws from the deck and the third card of a turn triggers the lantern combo once
+  ---
+  duration_ms: 0.1869
+  type: 'test'
+  ...
+# Subtest: turn progression raises wick cap 3 -> 4 -> 5, redraws one, and alternates active players
+ok 19 - turn progression raises wick cap 3 -> 4 -> 5, redraws one, and alternates active players
+  ---
+  duration_ms: 0.0964
+  type: 'test'
+  ...
+# Subtest: endTurn resolves the turn cap by hp, then shield, then sigil, then draw
+ok 20 - endTurn resolves the turn cap by hp, then shield, then sigil, then draw
+  ---
+  duration_ms: 0.2127
+  type: 'test'
+  ...
+# Subtest: ending a won game is a no-op and describeWinner reports ongoing games
+ok 21 - ending a won game is a no-op and describeWinner reports ongoing games
+  ---
+  duration_ms: 0.0513
+  type: 'test'
+  ...
+# Subtest: deck reshuffles deterministically when exhausted and conserves all 20 cards per player
+ok 22 - deck reshuffles deterministically when exhausted and conserves all 20 cards per player
+  ---
+  duration_ms: 0.1672
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 215.0854
