@@ -95,7 +95,7 @@
         "docs/reference-guide.md"
       ],
       "sha256": {
-        "docs/reference-guide.md": "544c6cddc2ce3b01b4e89ba3220a5afdfb74d73dfbc8e6c17d30a66f72609b4b"
+        "docs/reference-guide.md": "f0b1820e935290096998feb6aea4253205bfba9c7384fd838ea8894d57ceac9f"
       }
     },
     {
@@ -115,7 +115,7 @@
         "acceptance-matrix.md"
       ],
       "sha256": {
-        "acceptance-matrix.md": "39a64cd43b68acbfc242c01289f246787519ea36bb7348e17a16994ace377a88"
+        "acceptance-matrix.md": "fb0562fe533d21e16b1b5be6bf007ad54994c3991f9afd76b0924b83373a62f5"
       }
     },
     {
@@ -151,7 +151,7 @@
         "tests/ui_smoke.py"
       ],
       "sha256": {
-        "tests/ui_smoke.py": "0a856526821de424191c1230101439733a9b93927401fa3c4be7b488b75d38da"
+        "tests/ui_smoke.py": "3b432e7ad153105cf5560453d38c02b51583cf1ca92800b6037dfa0da85228ef"
       }
     },
     {
@@ -181,7 +181,7 @@
         "docs/raw/ui-smoke.json"
       ],
       "sha256": {
-        "docs/raw/ui-smoke.json": "45fd642d71d1fb0e1e7985241c1ce5aa77672a82cae37034648b17c9037858a5"
+        "docs/raw/ui-smoke.json": "ba1936c37452ff51be4297e4bcd94ed0a85cb64ea5b5e6471c60ba55ff3222b1"
       }
     },
     {
@@ -201,7 +201,7 @@
         "docs/raw/screenshots/01-start.png"
       ],
       "sha256": {
-        "docs/raw/screenshots/01-start.png": "089e591479a0f9c236004dba6b7fbca1ac5feaef3bbd9efca3acb8dc8f1c6a48"
+        "docs/raw/screenshots/01-start.png": "97179c04d8b5f51910a16aae90cc18f31b8e0e84b605532877b101f24f17bdec"
       }
     },
     {
@@ -211,7 +211,7 @@
         "docs/raw/screenshots/02-rules.png"
       ],
       "sha256": {
-        "docs/raw/screenshots/02-rules.png": "438cdc4ab474f60e3b0142bc91a4325a44af79a61ffd23fdbe98dcc00775a7db"
+        "docs/raw/screenshots/02-rules.png": "9b241c237d8d1472bf403788b80b742c75d159e44069f07d68f9987ba882af15"
       }
     },
     {
@@ -221,7 +221,7 @@
         "docs/raw/screenshots/03-opening-seed-1.png"
       ],
       "sha256": {
-        "docs/raw/screenshots/03-opening-seed-1.png": "563b0d57f399fa1fc8eebcf6096e4204de9bccbb664117c3f5bfdfa12147b01d"
+        "docs/raw/screenshots/03-opening-seed-1.png": "5b4eb6c182e69a85afc1f2b3fee5459cf939743646fb057b895af7bc8c97b5aa"
       }
     },
     {
@@ -231,7 +231,7 @@
         "docs/raw/screenshots/04-mid-duel.png"
       ],
       "sha256": {
-        "docs/raw/screenshots/04-mid-duel.png": "00653d8d0f0aa7cfdaf384c991f9248cdd4336a8180fce3475965b632e560fc9"
+        "docs/raw/screenshots/04-mid-duel.png": "c866de00f5b11d933336904a9709f7d3f4aba92b2d4c25c7c298b3b8681df743"
       }
     },
     {
@@ -241,7 +241,7 @@
         "docs/raw/screenshots/05-victory.png"
       ],
       "sha256": {
-        "docs/raw/screenshots/05-victory.png": "1f2b9915a6775b22f177d0bb5509ac1444b3b07630d074d87b524b225b1c6f46"
+        "docs/raw/screenshots/05-victory.png": "88cffbd0fe3ab72242b3a688f6e8c181d97c6e80a82e6c8c58883ea62d5e9934"
       }
     },
     {
@@ -251,7 +251,7 @@
         "docs/raw/screenshots/06-defeat.png"
       ],
       "sha256": {
-        "docs/raw/screenshots/06-defeat.png": "80520a932b0c3dd8fdd673cb613004c23908df777640dac59d88a01e091b7acb"
+        "docs/raw/screenshots/06-defeat.png": "b87c802ca94aa8126e62085d97ead767aa02a0b73b0a864e5adfabcf7ae1173c"
       }
     },
     {
@@ -261,7 +261,7 @@
         "docs/raw/screenshots/07-mobile.png"
       ],
       "sha256": {
-        "docs/raw/screenshots/07-mobile.png": "04341a9ec3604407b8bcb3253f1848d177187fe32e446cd3aae8000ed12cb43d"
+        "docs/raw/screenshots/07-mobile.png": "b4a1467ed8c027ec5da569e78b4b4cef26ea26311946222c23a43df1fb8d193b"
       }
     },
     {
@@ -271,7 +271,7 @@
         "docs/ai-development-trace.md"
       ],
       "sha256": {
-        "docs/ai-development-trace.md": "8548408b93ede0448eac714381973f9e59bbd623839fcb7068ae3598cc208bab"
+        "docs/ai-development-trace.md": "8f89605079e6b9677a1a44b2ac35223eb4a26c97a18bfa664418c1d9cf543526"
       }
     },
     {
@@ -282,7 +282,7 @@
         "docs/raw/verify-bundle.txt"
       ],
       "sha256": {
-        "docs/verification.md": "6c96d2e52e6b4c3c0bf70a41236c9f888bcb4314ca5e50ffc0de7fc437865253",
+        "docs/verification.md": "64a9962fdd91cd80b6e95fd55215f3d827a762259009053aa3a87be3ca6ca929",
         "docs/raw/verify-bundle.txt": "8ba0c1d339b49fa89f2f3a590a65a9fd848e355949abc2d8cf8d4e49a9da4770"
       }
     },
@@ -333,7 +333,7 @@
       "sha256": {
         "starter/index.html": "f3f15fc0597817d0a213cf325e51b48f74022f4a41e6313512fd0d41dddc8321",
         "starter/styles.css": "4ec18490d195f2e1119683f98e07b7d0768debdd1549812297cf3f05747580e6",
-        "starter/README.md": "aece95292125d3a8384badc64c934aadb7e5759c2b7f539a9fa06f4bd67c02bc",
+        "starter/README.md": "53179f4c8c3ea2132ea4e8ba487f4c1574dd33a2d178c7f123cfe9014ce39e93",
         "starter/js/core.js": "021c925fefbedfe2f56bfeaf4a09cbbe676a83a27ceddd90739d722b8fcddfb8",
         "starter/js/ai.js": "1b722584e0cbf6701a15e3ad0366512bc909fb30f62e7dde6878987e442ec814",
         "starter/js/app.js": "6f0521fecc72afe3bf7db134d95312accb289a0dc67d23c7ebdf533a17d818ea"

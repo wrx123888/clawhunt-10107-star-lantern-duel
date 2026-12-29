@@ -42,11 +42,12 @@ python tests/ui_smoke.py
 ```
 
 `ui_smoke.py` 通过 `page.click`、`page.keyboard.press/insert_text` 和等待 AI 的650ms节拍
-驱动真实点击/键盘；不是直接调用游戏逻辑改状态。实测时间 **2026-12-28T22:18:53+08:00**：
+驱动真实点击/键盘；不是直接调用游戏逻辑改状态。实测时间 **2026-12-29T23:49:58+08:00**：
 
 - `result: PASS`，**24/24 checks 通过**（`docs/raw/ui-smoke.json`）
 - **page_errors 0、console_errors 0、console_warnings 0**
-- `requests` 仅本地 5 个文件（index/styles/3 JS；favicon为内联 data URL，不请求）
+- `requests` 仅本地 5 个相对路径（`/`、`/js/ai.js`、`/js/app.js`、`/js/core.js`、`/styles.css`；favicon为内联 data URL，不请求）。报告不记录本机 origin，避免把测试地址当成交付链接。
+- `environment_injected_requests.count = 15` 是主机安全软件向 Chrome 注入脚本的请求，不是游戏代码发出的；`local-only` 断言将它们单列，任何其他非本地请求仍会使测试失败。
 - 覆盖：初始牌面/HP/手牌、规则对话框、点击出牌、数字键出牌、E结束并等AI回、
   AI思考期锁定、同种子重开、新种子、胜利与败局结果、对话框关闭/再来一局、移动端无溢出。
 - 截图采于同一 Chrome：`docs/raw/screenshots/01-start.png` 等 7 张；原尺寸 1440×1040/390×844。
@@ -73,7 +74,7 @@ reference files=5 bytes=54198
   index.html 8271  styles.css 19175  js/core.js 12162  js/ai.js 2798  js/app.js 11792
 ```
 
-无 `node_modules`、无构建步骤、无产物目录、无第三方图片/字体/CDN、无外部请求。说明与规则原文：
+无 `node_modules`、无构建步骤、无产物目录、无第三方图片/字体/CDN，游戏代码不发起外部请求。说明与规则原文：
 `docs/reference-guide.md`（`reference/` 内不另放 README，保持严格5文件）。`index.html` 的 SVG
 favicon 是 `data:` 内联；其中的 XML 命名空间字符串不是网络请求。
 
@@ -95,8 +96,7 @@ python -X utf8 tools/verify_bundle.py
 ## 3. 可复现的最短路径
 
 1. 解压后从根运行 `node --test tests/core.test.mjs tests/ai.test.mjs`（Node22或更新）→ 22/22。
-2. 在根开 `python -m http.server 8765 --bind 127.0.0.1`；浏览器打开
-   `http://127.0.0.1:8765/reference/` 即试玩；想复现玩家胜局加 `?seed=seed-1`。
+2. 在根开 `python -m http.server 8765 --bind 127.0.0.1`；在浏览器打开该本机服务器的 8765 端口及 `/reference/` 路径即试玩；想复现玩家胜局加 `?seed=seed-1`。这是本地复现地址，不是在线交付链接。
 3. （可选）`python tests/ui_smoke.py` 需 Python Playwright 和 Chrome；会重新生成截图/JSON。
 4. `python -X utf8 tools/verify_bundle.py` 从头核验哈希和证据。
 

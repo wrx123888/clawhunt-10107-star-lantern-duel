@@ -10,7 +10,7 @@
    `card-sheet.csv` 与 `core.js` 数值一一对应。确认无真实支付/外网调用。
 3. **修复与可测化**：把结果弹层“最大手牌”改成当前手牌；添加 `package.json`；新增 core/AI 的
    Node 测试；第一次运行 22 项中 4 项失败，逐条检查后确认是测试假设错误并修正测试。
-4. **Chrome 冒烟**：新增 `tests/ui_smoke.py`，启动 Python 静态服务器（127.0.0.1:8765），
+4. **Chrome 冒烟**：新增 `tests/ui_smoke.py`，启动 Python 静态服务器（本机回环、8765 端口），
    真实 Chrome 159 执行点击/键盘（不直接调用游戏 API），得到 24/24 checks PASS，0 page/console error。
    生成 `docs/raw/screenshots/01–07`（桌面/规则/开局/中盘/胜利/败局/移动端）。
 5. **补齐素材与文档**：写 `task.md`、`rubric.md`、`acceptance-matrix.md`、`README.md`、
