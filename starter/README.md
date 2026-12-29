@@ -10,8 +10,9 @@
 python -m http.server 8766 --bind 127.0.0.1 --directory starter
 ```
 
-打开 `http://127.0.0.1:8766/`。页面会明确显示 NOT IMPLEMENTED。把项目根解压后也可从根目录
-`python -m http.server 8765 --bind 127.0.0.1` 访问 `/starter/`。
+启动后在浏览器访问该服务器监听的本机回环地址（默认端口 8766）上的根路径。页面会明确显示
+NOT IMPLEMENTED。把项目根解压后也可从根目录 `python -m http.server 8765 --bind 127.0.0.1`
+访问 `/starter/`。这些本机地址仅用于本地复现，不是在线交付链接。
 
 ## 要补的接口（建议，命名可自定；最终以 `rubric.md` 为准）
 

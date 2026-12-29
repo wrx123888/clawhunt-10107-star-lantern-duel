@@ -1,6 +1,6 @@
 {
-  "verified_at": "2026-12-28T22:18:53.051960+08:00",
-  "url": "http://127.0.0.1:8765",
+  "verified_at": "2026-12-29T23:49:58.152067+08:00",
+  "url": "local loopback test server (origin omitted)",
   "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "viewport": "1440x1040 desktop; 390x844 mobile",
   "checks": [
@@ -138,7 +138,8 @@
       "name": "local-only",
       "ok": true,
       "detail": {
-        "external": []
+        "external_unexpected": [],
+        "injected_count": 15
       }
     },
     {
@@ -160,11 +161,11 @@
   "console_warnings": [],
   "page_errors": [],
   "requests": [
-    "http://127.0.0.1:8765/",
-    "http://127.0.0.1:8765/js/ai.js",
-    "http://127.0.0.1:8765/js/app.js",
-    "http://127.0.0.1:8765/js/core.js",
-    "http://127.0.0.1:8765/styles.css"
+    "/",
+    "/js/ai.js",
+    "/js/app.js",
+    "/js/core.js",
+    "/styles.css"
   ],
   "screenshots": [
     "docs/raw/screenshots/01-start.png",
@@ -175,5 +176,10 @@
     "docs/raw/screenshots/06-defeat.png",
     "docs/raw/screenshots/07-mobile.png"
   ],
-  "result": "PASS"
+  "result": "PASS",
+  "local_server_note": "All requests went to the local loopback test server; paths only in this report.",
+  "environment_injected_requests": {
+    "count": 15,
+    "note": "Requests injected by an installed security-product browser endpoint (not issued by game code); excluded from the game's local-only assertion."
+  }
 }

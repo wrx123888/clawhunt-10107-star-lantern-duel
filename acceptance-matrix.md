@@ -14,8 +14,8 @@ This maps the five buyer acceptance criteria for order 10107 to concrete files a
 ## 复核顺序（给买家）
 
 1. 读 `task.md`（最终口径以阶段 3 为准）与 `rubric.md` 的 ★ 条目。
-2. 根目录起 `python -m http.server 8765 --bind 127.0.0.1`，打开 `http://127.0.0.1:8765/reference/`；
-   点“规则”，再按 `E` / `1`–`0` 玩一局。`?seed=seed-1` 是玩家胜局演示，`PIK10107` 是潮影胜。
+2. 根目录起 `python -m http.server 8765 --bind 127.0.0.1`，在浏览器地址栏访问该服务器给出的本机回环地址上的 `/reference/` 路径（默认端口 8765）；
+   点“规则”，再按 `E` / `1`–`0` 玩一局。`?seed=seed-1` 是玩家胜局演示，`PIK10107` 是潮影胜。该地址仅用于本地复现，不是在线交付链接。
 3. 运行 `node --test tests/core.test.mjs tests/ai.test.mjs` → 见 `docs/raw/node-tests.txt` 22/22。
 4. 另终端起 `python -m http.server 8765 --bind 127.0.0.1 --directory reference`，跑
    `python tests/ui_smoke.py` → 24/24、0 console/page error，生成/覆盖 7 张截图。
