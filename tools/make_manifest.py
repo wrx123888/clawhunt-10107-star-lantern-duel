@@ -4,8 +4,8 @@
 From the package root:
     python -X utf8 tools/make_manifest.py
 
-The manifest covers all shipped files except itself, .git internals, Python caches,
-and the verifier's own output log (which is generated after the manifest).
+The manifest covers all shipped files except itself, .git internals and Python caches.
+Historical verification logs are immutable inputs. Keep new output external.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache"}
-EXCLUDED_FILES = {"MANIFEST.sha256", "docs/raw/verify-bundle.txt"}
+EXCLUDED_FILES = {"MANIFEST.sha256"}
 
 
 def files_to_cover():

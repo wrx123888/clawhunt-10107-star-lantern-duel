@@ -17,8 +17,8 @@ function announce(text) {
 }
 
 function cardLabel(def, index) {
-  const key = index === 9 ? "0" : String(index + 1);
-  return `[${key}] ${def.name}，费用 ${def.cost} 灯芯。${def.text}`;
+  const key = index < 10 ? `[${(index + 1) % 10}] ` : "";
+  return `${key}${def.name}，费用 ${def.cost} 灯芯。${def.text}`;
 }
 
 function renderRulesCards() {
@@ -49,6 +49,12 @@ function setMeter(player, prefix) {
   $(`${prefix}-discard`).textContent = String(pl.discard.length);
 }
 
+function visibleEvent(entry) {
+  // An individual draw event here always represents one card.
+  if (entry.actor === "rival" && entry.kind === "draw") return "潮影抽了一张牌。";
+  return entry.text;
+}
+
 function renderLog() {
   const list = $("log-list");
   list.replaceChildren();
@@ -58,7 +64,7 @@ function renderLog() {
     li.className = "log-item";
     li.dataset.actor = entry.actor;
     li.dataset.kind = entry.kind;
-    li.textContent = entry.text;
+    li.textContent = visibleEvent(entry);
     list.append(li);
   });
   $("log-count").textContent = `${state.log.length} 条`;
@@ -88,7 +94,7 @@ function renderHand() {
     btn.dataset.cardId = id;
     btn.disabled = busy || Boolean(state.winner) || state.active !== "you" || def.cost > me.wick;
     btn.setAttribute("aria-label", cardLabel(def, index));
-    btn.setAttribute("aria-keyshortcuts", index === 9 ? "0" : String(index + 1));
+    if (index < 10) btn.setAttribute("aria-keyshortcuts", index === 9 ? "0" : String(index + 1));
 
     const cost = document.createElement("span");
     cost.className = "card-cost";
@@ -145,15 +151,16 @@ function render() {
   } else if (state.active === "rival") {
     $("turn-number").textContent = `第 ${state.turn} 回合 · 潮影行动`;
     $("turn-title").textContent = "潮影正在推演…";
-    $("turn-sub").textContent = "对手的牌背已经翻开；请稍候，潮影会选择当前最有利的一手。";
+    $("turn-sub").textContent = "潮影正在选择手牌，出牌后可在战报查看。";
   } else {
     $("turn-number").textContent = `第 ${state.turn} 回合 · 你的行动`;
     $("turn-title").textContent = "轮到你出牌";
     $("turn-sub").textContent = state.playedThisTurn === 2
-      ? "再打 1 张牌就会触发「三灯和鸣」：抽 1 张牌并获得 1 点护盾。"
+      ? "再打 1 张牌，若对局仍在继续，将触发「三灯和鸣」。"
       : "选择一张灯芯足够的牌；护盾能吸收伤害，星印能强化攻击。";
   }
-  $("last-event").textContent = state.log.length ? state.log[state.log.length - 1].text : "牌局准备就绪。";
+  if (state.endReason === "turn_cap") $("turn-sub").textContent = state.log.at(-1).text;
+  $("last-event").textContent = state.log.length ? visibleEvent(state.log.at(-1)) : "牌局准备就绪。";
 
   renderLog();
   const cards = renderHand();
@@ -179,7 +186,7 @@ function showResult() {
   const win = state.winner === "you";
   $("result-kicker").textContent = win ? "STAGE CLEAR · VICTORY" : state.winner === "draw" ? "EVEN LIGHT · DRAW" : "LIGHT EXTINGUISHED · DEFEAT";
   $("result-title").textContent = win ? "胜利" : state.winner === "draw" ? "平局" : "惜败";
-  $("result-text").textContent = win
+  $("result-text").textContent = state.endReason === "turn_cap" ? state.log.at(-1).text : win
     ? `第 ${state.turn} 回合，潮影的灯焰熄灭。你把星灯留在了潮汐回廊。`
     : state.winner === "draw"
       ? `第 ${state.turn} 回合结束，两盏星灯同样明亮。`
@@ -187,8 +194,8 @@ function showResult() {
   const stats = [
     ["历时回合", state.turn],
     ["你 / 潮影 生命", `${you.hp} / ${rival.hp}`],
-    ["你的星印", you.sigil],
-    ["当前手牌", you.hand.length],
+    ["你 / 潮影 星印", `${you.sigil} / ${rival.sigil}`],
+    ["你 / 潮影 护盾", `${you.shield} / ${rival.shield}`],
     ["牌局种子", state.seed],
     ["结束原因", state.endReason === "ko" ? "击破" : "回合上限"],
   ];
@@ -291,13 +298,13 @@ function bind() {
     if (e.target === $("result-dialog")) $("result-dialog").close();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target?.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select") return;
     if ($("rules-dialog").open || $("result-dialog").open) return;
     const key = e.key.toLowerCase();
     if (key === "e") { e.preventDefault(); onEndTurn(); return; }
-    if (key === "r") { e.preventDefault(); newFromInput(); return; }
+    if (key === "r") { e.preventDefault(); startGame(state.seed); return; }
     if (/^[0-9]$/.test(key)) {
       const index = key === "0" ? 9 : Number(key) - 1;
       if (index < state.players.you.hand.length) {

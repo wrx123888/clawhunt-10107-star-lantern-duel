@@ -1,4 +1,6 @@
-# 《星灯牌局》PIK10107 · 内部自评报告
+# 《星灯牌局》PIK10107 · 内部自评报告（历史版本）
+
+> 本页保留早期测量与自评。静态服务命令已统一。现版的文件大小、校验范围、启动及复测步骤以 [2027-01-02 修订记录](../docs/recheck.md) 为准。历史 Chrome 记录的实际时间见 `ui-smoke.json`，本轮未重新进行视觉评分。
 
 > **性质：作者自审，不是独立评审，也不是 ClawHunt 平台验收结果。** 评分规则由本包的
 > `rubric.md` 给出；逐项记录在 `review/scores.json`。最终是否通过由任务方/平台决定。
@@ -69,7 +71,7 @@
 python -X utf8 tools/verify_bundle.py
 node --test tests/core.test.mjs tests/ai.test.mjs
 node tests/stats.mjs
-# 另一个终端：python -m http.server 8765 --bind 127.0.0.1
+# 另一个终端：python -m http.server 8765 --bind 127.0.0.1 --directory reference
 python tests/ui_smoke.py
 ```
 

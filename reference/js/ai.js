@@ -4,7 +4,7 @@
  * tie-break (lowest hand index). No Math.random, timers, or hidden state.
  */
 import {
-  cloneState, playCard, endTurn, playableIndices, other,
+  previewAction, playCard, endTurn, playableIndices, other,
 } from "./core.js";
 
 /**
@@ -49,12 +49,7 @@ export function chooseAction(state, actor = state.active) {
   let bestIndex = null;
   let bestScore = 0.000001; // never take a strictly harmful action
   for (const index of playableIndices(state, actor)) {
-    const sim = cloneState(state);
-    try {
-      playCard(sim, actor, index);
-    } catch {
-      continue;
-    }
+    const sim = previewAction(state, actor, index);
     const score = scoreAfter(state, sim, actor);
     if (score > bestScore) {
       bestScore = score;

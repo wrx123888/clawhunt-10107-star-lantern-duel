@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache"}
-EXCLUDED_FILES = {"MANIFEST.sha256", "docs/raw/verify-bundle.txt"}
+EXCLUDED_FILES = {"MANIFEST.sha256"}
 REFERENCE_FILES = {"index.html", "styles.css", "js/core.js", "js/ai.js", "js/app.js"}
 REQUIRED = [
     "README.md", "task.md", "rubric.md", "acceptance-matrix.md", "LICENSE", "SOURCES.md",
@@ -112,14 +112,62 @@ def main() -> int:
     check(ref_bytes <= 80 * 1024, f"reference/ total {ref_bytes} bytes <= 80 KiB")
     print(f"reference files={len(ref_actual)} bytes={ref_bytes}")
 
-    # Evidence index paths must all exist.
+    # Require complete, current claims independent of a regenerated manifest.
+    src = (ROOT / "SOURCES.md").read_text(encoding="utf-8")
+    matches = re.findall(r"^\| `([^`]+)` \| .*? \| .*? \| `([a-f0-9]{64})` \|$", src, re.M)
+    rows = dict(matches)
+    check(len(rows) == len(matches) and set(rows) == set(actual) - {"SOURCES.md"}, "unique source row for every file")
+    for rel, hexdigest in rows.items():
+        check(entries.get(rel) == hexdigest, f"source table digest: {rel}")
+    for marker in ("MIT License", "CC0 1.0", "train on"):
+        check(marker in (ROOT / "LICENSE").read_text(encoding="utf-8"), f"license text includes {marker}")
+    rubric = (ROOT / "rubric.md").read_text(encoding="utf-8")
+    for group, n, total in [("F", 11, 40), ("V", 6, 25), ("Q", 6, 20), ("C", 4, 15)]:
+        pts = re.findall(r"^\| (" + group + r"\d+)[^|]*\| (\d+)", rubric, re.M)
+        check([key for key, value in pts] == [f"{group}{i:02}" for i in range(1, n+1)]
+              and sum(int(value) for key, value in pts) == total, f"rubric counts and weights: {group}")
+    # Evidence index paths and hashes must match even if a manifest is rebuilt.
     ev_path = ROOT / "evidence-index.json"
     ev = json.loads(ev_path.read_text(encoding="utf-8")) if ev_path.is_file() else {}
     check(isinstance(ev.get("entries"), list) and len(ev["entries"]) >= 20, "evidence index has >=20 entries")
+    labels = [row["id"] for row in ev.get("entries", [])]
+    check(len(labels) == len(set(labels)) and {"EV-CLEAN","EV-N22","EV-N26"}.issubset(labels), "evidence IDs")
     for entry in ev.get("entries", []):
-        for rel in entry.get("paths", []):
-            target = ROOT / rel
-            check(target.exists(), f"evidence path exists: {rel}")
+        paths = entry.get("paths", [])
+        expected = set(paths) - {"SOURCES.md", "MANIFEST.sha256"}
+        hashes = entry.get("sha256", {})
+        check(bool(paths) and set(hashes) == expected, f"index coverage {entry['id']}")
+        for rel in paths:
+            check(rel in actual or rel == "MANIFEST.sha256", f"evidence path exists: {rel}")
+            if rel in expected:
+                check(hashes.get(rel) == entries.get(rel), f"index hash matches: {rel}")
+
+    for name in ("node22", "node26"):
+        folder = ROOT / "docs" / "raw" / "recheck-20270102" / name
+        record = json.loads((folder / "clean.json").read_text(encoding="utf-8"))
+        tap = (folder / "tests.tap").read_text(encoding="utf-8")
+        check(record["node"].startswith("v"+name[4:]+".") and record["result"] == "PASS", name + " clean run")
+        check(len(record["commands"]) == 3 and all(r["exit"] == 0 for r in record["commands"]), name + " exits")
+        counts = record["counts"]
+        check(counts["pass"] == counts["tests"] >= 32 and counts["fail"] == 0, name + " test results")
+        check(all(f"# {key} {counts[key]}\n" in tap for key in ["tests","pass","fail"]), name + " TAP totals")
+        check(set(record["http"]) == REFERENCE_FILES and record["bytes"] == ref_bytes, name + " resources")
+        for rel, row in record["http"].items():
+            check(row["status"] == 200 and row["sha256"] == entries.get("reference/"+rel)
+                  and row["bytes"] == (ref_dir/rel).stat().st_size, name + " response " + rel)
+        check(set(record["supportSha256"]) == {"package.json", "assets/input/sample-state.json", "assets/input/card-sheet.csv",
+              "tests/core.test.mjs", "tests/ai.test.mjs", "tests/edge.test.mjs", "tests/controller.test.mjs", "tests/stats.mjs"},
+              name + " input set")
+        for rel, h in record["supportSha256"].items():
+            check(h == entries.get(rel), name + " input " + rel)
+        stats = record["stats"]
+        check(stats["invariantSeeds"] == sum(stats["outcomes"].values()) == 24
+              and sum(v > 0 for v in stats["outcomes"].values()) >= 2, name + " Q03 invariants")
+        check(stats["terminationSeeds"] == sum(stats["endReasons"].values()) == 120
+              and 1 <= stats["minTurns"] <= stats["maxTurns"] <= 24, name + " Q03 termination")
+    ui = json.loads((ROOT / "docs/raw/ui-smoke.json").read_text(encoding="utf-8"))
+    check(len(ui["checks"]) >= 24 and all(c["ok"] for c in ui["checks"]) and not ui["console_errors"]
+          and not ui["page_errors"] and len(ui["screenshots"]) == 7, "historical UI record")
 
     # No credentials or personal account artefacts in shipped text files.
     secret_patterns = [

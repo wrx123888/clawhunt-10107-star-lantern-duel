@@ -13,6 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 ENTRIES = [
+    ("EV-CLEAN", "2027-01-02 干净副本与复核命令", ["docs/recheck.md", "tools/check_clean.py",
+        "tests/controller.test.mjs", "tests/edge.test.mjs", ".gitattributes"]),
+    ("EV-N22", "Node 22 干净复核与 TAP", ["docs/raw/recheck-20270102/node22/clean.json", "docs/raw/recheck-20270102/node22/tests.tap"]),
+    ("EV-N26", "Node 26 干净复核与 TAP", ["docs/raw/recheck-20270102/node26/clean.json", "docs/raw/recheck-20270102/node26/tests.tap"]),
     ("EV-TASK", "三阶段原始需求与范围外事项", ["task.md"]),
     ("EV-INP-01", "设计委托 brief 与输入素材说明", ["assets/input/commission.md", "assets/input/README.md"]),
     ("EV-INP-02", "十张牌最终数据表", ["assets/input/card-sheet.csv"]),
@@ -21,7 +25,7 @@ ENTRIES = [
     ("EV-INP-05", "三轮试玩记录、增补需求和设计修订", ["assets/input/playtest-notes.md", "docs/design-revisions.md"]),
     ("EV-REF-01", "可运行参考成品的五个静态文件", ["reference/index.html", "reference/styles.css", "reference/js/core.js", "reference/js/ai.js", "reference/js/app.js"]),
     ("EV-REF-02", "参考成品的运行、规则与导入接口说明", ["docs/reference-guide.md"]),
-    ("EV-RUBRIC", "PAIK/卡牌对战题验收标准（100分二元表）", ["rubric.md"]),
+    ("EV-RUBRIC", "PIK10107 卡牌对战题验收标准（100分二元表）", ["rubric.md"]),
     ("EV-AC", "平台5条验收标准↔交付物↔自评映射", ["acceptance-matrix.md"]),
     ("EV-REVIEW", "作者自评27项评分记录与报告（非平台验收）", ["review/scores.json", "review/report.md"]),
     ("EV-TEST-01", "规则与 AI 的 Node 单元测试源码", ["tests/core.test.mjs", "tests/ai.test.mjs", "tests/stats.mjs"]),
@@ -63,11 +67,11 @@ def main() -> None:
                 raise FileNotFoundError(rel)
         # SOURCES.md itself lists evidence-index hashes and MANIFEST.sha256
         # contains this file's hash; recording their hashes here would create
-        # a circular fingerprint. Their final hashes are in MANIFEST.sha256.
+        # a circular fingerprint. Only SOURCES.md is hashed by the final manifest.
         non_circular = {"SOURCES.md", "MANIFEST.sha256"}
         entries.append({
             "id": ident,
-            "claim": claim,
+            "claim": ("历史记录 · " if ident.startswith(("EV-RAW-", "EV-SHOT-")) or ident in ("EV-VERIFY", "EV-REVIEW") else "") + claim,
             "paths": paths,
             "sha256": {rel: sha256(ROOT / rel) for rel in paths
                        if (ROOT / rel).is_file() and rel not in non_circular},
@@ -75,7 +79,7 @@ def main() -> None:
     payload = {
         "schema": "clawhunt.internal.evidence-index.v1",
         "task": "PIK10107",
-        "version": "1.0.0",
+        "version": "1.0.0+20270102",
         "note": "Author-produced internal evidence index; paths are relative to the package root. Not a platform acceptance record.",
         "entries": entries,
     }

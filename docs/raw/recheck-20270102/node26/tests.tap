@@ -1,0 +1,204 @@
+TAP version 13
+# Subtest: AI uses only legal moves and returns null without a legal/turn state
+ok 1 - AI uses only legal moves and returns null without a legal/turn state
+  ---
+  duration_ms: 2.1922
+  type: 'test'
+  ...
+# Subtest: chooseAction maximizes one-ply score and breaks ties by lowest hand index
+ok 2 - chooseAction maximizes one-ply score and breaks ties by lowest hand index
+  ---
+  duration_ms: 0.2879
+  type: 'test'
+  ...
+# Subtest: scoreAfter prefers its own win, rejects a loss, and avoids a draw
+ok 3 - scoreAfter prefers its own win, rejects a loss, and avoids a draw
+  ---
+  duration_ms: 0.1082
+  type: 'test'
+  ...
+# Subtest: AI takes a lethal play and leaves the active side/winner consistent
+ok 4 - AI takes a lethal play and leaves the active side/winner consistent
+  ---
+  duration_ms: 0.0964
+  type: 'test'
+  ...
+# Subtest: runAiTurn throws if asked to move on the wrong turn
+ok 5 - runAiTurn throws if asked to move on the wrong turn
+  ---
+  duration_ms: 0.2375
+  type: 'test'
+  ...
+# Subtest: AI-vs-AI games are deterministic per seed, varied across seeds, and respect invariants
+ok 6 - AI-vs-AI games are deterministic per seed, varied across seeds, and respect invariants
+  ---
+  duration_ms: 9.4146
+  type: 'test'
+  ...
+# Subtest: simulated AI games terminate before the guard limit across 120 seeds
+ok 7 - simulated AI games terminate before the guard limit across 120 seeds
+  ---
+  duration_ms: 7.6755
+  type: 'test'
+  ...
+# {"seed":"seed-1","winner":"you","turn":5,"input":[2,"E",1,"E",3,1]}
+# {"seed":"PIK10107","winner":"rival","turn":10,"input":[1,1,"E",3,4,"E",4,1,3,1,"E",1,1,"E",1,1,"E"]}
+# Subtest: F10 R uses the active seed even when the input has unsubmitted changes
+ok 8 - F10 R uses the active seed even when the input has unsubmitted changes
+  ---
+  duration_ms: 1.1726
+  type: 'test'
+  ...
+# Subtest: F10/F11 held keys, rules modal and AI lock cannot spend a card or skip a turn
+ok 9 - F10/F11 held keys, rules modal and AI lock cannot spend a card or skip a turn
+  ---
+  duration_ms: 1.0532
+  type: 'test'
+  ...
+# Subtest: F08/F10 light controller fixture reproduces both outcomes and rematch
+ok 10 - F08/F10 light controller fixture reproduces both outcomes and rematch
+  ---
+  duration_ms: 4.8362
+  type: 'test'
+  ...
+# Subtest: metadata and the canonical 20-card deck recipe are exported
+ok 11 - metadata and the canonical 20-card deck recipe are exported
+  ---
+  duration_ms: 0.5516
+  type: 'test'
+  ...
+# Subtest: createGame is deterministic, starts with the player's turn, and deals five/ four cards
+ok 12 - createGame is deterministic, starts with the player's turn, and deals five/ four cards
+  ---
+  duration_ms: 1.9273
+  type: 'test'
+  ...
+# Subtest: isPlayable and playableIndices enforce turn, game over, hand bounds and wick
+ok 13 - isPlayable and playableIndices enforce turn, game over, hand bounds and wick
+  ---
+  duration_ms: 0.1749
+  type: 'test'
+  ...
+# Subtest: playCard rejects illegal moves without mutating the state
+ok 14 - playCard rejects illegal moves without mutating the state
+  ---
+  duration_ms: 0.4587
+  type: 'test'
+  ...
+# Subtest: spark_slash deals 4, pays 1 wick, and respects shield
+ok 15 - spark_slash deals 4, pays 1 wick, and respects shield
+  ---
+  duration_ms: 0.3145
+  type: 'test'
+  ...
+# Subtest: candle_guard and mirror_tide grant shield; shield is zeroed at the owner's next turn start
+ok 16 - candle_guard and mirror_tide grant shield; shield is zeroed at the owner's next turn start
+  ---
+  duration_ms: 0.1201
+  type: 'test'
+  ...
+# Subtest: firefly_scout, star_spring and the two conditional sigil attacks follow their text
+ok 17 - firefly_scout, star_spring and the two conditional sigil attacks follow their text
+  ---
+  duration_ms: 0.0771
+  type: 'test'
+  ...
+# Subtest: ignite and long_night only consume sigils when their condition is met
+ok 18 - ignite and long_night only consume sigils when their condition is met
+  ---
+  duration_ms: 0.6755
+  type: 'test'
+  ...
+# Subtest: thousand_lanterns spends every sigil and scales damage
+ok 19 - thousand_lanterns spends every sigil and scales damage
+  ---
+  duration_ms: 0.2065
+  type: 'test'
+  ...
+# Subtest: twin_moon hits twice, stops after a KO, and does not overshoot damage
+ok 20 - twin_moon hits twice, stops after a KO, and does not overshoot damage
+  ---
+  duration_ms: 0.3171
+  type: 'test'
+  ...
+# Subtest: path_lamp draws from the deck and the third card of a turn triggers the lantern combo once
+ok 21 - path_lamp draws from the deck and the third card of a turn triggers the lantern combo once
+  ---
+  duration_ms: 0.1874
+  type: 'test'
+  ...
+# Subtest: turn progression raises wick cap 3 -> 4 -> 5, redraws one, and alternates active players
+ok 22 - turn progression raises wick cap 3 -> 4 -> 5, redraws one, and alternates active players
+  ---
+  duration_ms: 0.1512
+  type: 'test'
+  ...
+# Subtest: endTurn resolves the turn cap by hp, then shield, then sigil, then draw
+ok 23 - endTurn resolves the turn cap by hp, then shield, then sigil, then draw
+  ---
+  duration_ms: 0.3029
+  type: 'test'
+  ...
+# Subtest: ending a won game is a no-op and describeWinner reports ongoing games
+ok 24 - ending a won game is a no-op and describeWinner reports ongoing games
+  ---
+  duration_ms: 0.0573
+  type: 'test'
+  ...
+# Subtest: deck reshuffles deterministically when exhausted and conserves all 20 cards per player
+ok 25 - deck reshuffles deterministically when exhausted and conserves all 20 cards per player
+  ---
+  duration_ms: 0.1267
+  type: 'test'
+  ...
+# Subtest: F02/F04 input sample and all six fields of every card match the engine
+ok 26 - F02/F04 input sample and all six fields of every card match the engine
+  ---
+  duration_ms: 12.3215
+  type: 'test'
+  ...
+# Subtest: F09 one-ply choice never reads a deck, hidden hand, seed, discard order or log
+ok 27 - F09 one-ply choice never reads a deck, hidden hand, seed, discard order or log
+  ---
+  duration_ms: 0.7796
+  type: 'test'
+  ...
+# Subtest: F09 blinded scores select the same action as exhaustive one-ply scoring
+ok 28 - F09 blinded scores select the same action as exhaustive one-ply scoring
+  ---
+  duration_ms: 20.0739
+  type: 'test'
+  ...
+# Subtest: F11 invalid indexes cannot masquerade as legal buttons or mutate state
+ok 29 - F11 invalid indexes cannot masquerade as legal buttons or mutate state
+  ---
+  duration_ms: 0.7078
+  type: 'test'
+  ...
+# Subtest: F08 legal play reaches all four timeout outcomes, and the log identifies the deciding stat
+ok 30 - F08 legal play reaches all four timeout outcomes, and the log identifies the deciding stat
+  ---
+  duration_ms: 0.798
+  type: 'test'
+  ...
+# Subtest: F05/F07 damage and shield have an upper bound, and KO suppresses the third-card bonus
+ok 31 - F05/F07 damage and shield have an upper bound, and KO suppresses the third-card bonus
+  ---
+  duration_ms: 0.1385
+  type: 'test'
+  ...
+# Subtest: Q03 each step preserves the multiset of 20 cards, including after a reshuffle
+ok 32 - Q03 each step preserves the multiset of 20 cards, including after a reshuffle
+  ---
+  duration_ms: 0.5449
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.3151

@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "python": "3.12.10",
+  "node": "v26.15.1",
+  "scope": "loopback HTTP and Node only; no browser rendering",
+  "commands": [
+    {
+      "command": "node --version",
+      "exit": 0
+    },
+    {
+      "command": "node --test --test-reporter=tap tests/core.test.mjs tests/ai.test.mjs tests/edge.test.mjs tests/controller.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node tests/stats.mjs",
+      "exit": 0
+    }
+  ],
+  "http": {
+    "index.html": {
+      "status": 200,
+      "mime": "text/html",
+      "bytes": 8344,
+      "sha256": "f09d2e4473b66cf606b5388d11962b5e492aa56f2e426f524c9aeb9fedd7c9b1"
+    },
+    "js/app.js": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 12219,
+      "sha256": "931460b59fc7011a648a3b68e94d59f80f884dd7da1d676be6e6fbca91911a14"
+    },
+    "js/ai.js": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 2737,
+      "sha256": "6c74411c4af78c80e0c7bae99e25e897591d0f46922df730fba86ddb34e1fd28"
+    },
+    "js/core.js": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 13466,
+      "sha256": "1bfba19d3c50cbe202ed50d70fa82e12394973b5efc677d873b900c9d89398ab"
+    },
+    "styles.css": {
+      "status": 200,
+      "mime": "text/css",
+      "bytes": 19175,
+      "sha256": "ee10d9e955fe89876b013b2aeacb4e41b27399512f9e9f8ad1225c6f9858ad73"
+    }
+  },
+  "bytes": 55941,
+  "counts": {
+    "tests": 32,
+    "pass": 32,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "stats": {
+    "checkedEveryTurn": [
+      "card multiset",
+      "hp",
+      "shield",
+      "turn"
+    ],
+    "node": "v26.15.1",
+    "invariantSeeds": 24,
+    "terminationSeeds": 120,
+    "outcomes": {
+      "you": 21,
+      "rival": 3,
+      "draw": 0
+    },
+    "endReasons": {
+      "ko": 120
+    },
+    "maxTurns": 10,
+    "minTurns": 5,
+    "distinctStates": 6
+  },
+  "supportSha256": {
+    "tests/core.test.mjs": "6ce2e0f768e4c6cc66a2205923fce4326a53883b2f374adc4e29191fba2b4ce3",
+    "tests/ai.test.mjs": "272a4eaf0b7ccfb7f9f6df59b3604b04aef8fea5f24cda7891c386ebcaf98126",
+    "tests/edge.test.mjs": "091281df1588b3c0eb3b9c707b85de750661646e9fa323e7d1de78bb6ffa3d13",
+    "tests/controller.test.mjs": "e3bbec7100d2fec01816d2f646f7410dce8ac951d3dc6f7a372c771314bb1e4d",
+    "package.json": "074d36812cbbd72a0daca04d1e9c8c11c8b7bfa5b43dc9183e7e9d5ba8c4d485",
+    "tests/stats.mjs": "318f59f92e852c16c539b4c9b34924b07fbc73d2c8a3388ff38d1f6f384d1212",
+    "assets/input/card-sheet.csv": "3f39542277833912bfbd29941139923174ed7f27550e40ef3889294c5466d4c4",
+    "assets/input/sample-state.json": "cd8cfc599498c73e80a1b2abbb1b0ffb2b9207f59bee8d079260269be8fec669"
+  }
+}

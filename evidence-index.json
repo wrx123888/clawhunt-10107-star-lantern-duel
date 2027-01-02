@@ -1,9 +1,51 @@
 {
   "schema": "clawhunt.internal.evidence-index.v1",
   "task": "PIK10107",
-  "version": "1.0.0",
+  "version": "1.0.0+20270102",
   "note": "Author-produced internal evidence index; paths are relative to the package root. Not a platform acceptance record.",
   "entries": [
+    {
+      "id": "EV-CLEAN",
+      "claim": "2027-01-02 干净副本与复核命令",
+      "paths": [
+        "docs/recheck.md",
+        "tools/check_clean.py",
+        "tests/controller.test.mjs",
+        "tests/edge.test.mjs",
+        ".gitattributes"
+      ],
+      "sha256": {
+        "docs/recheck.md": "d500afe64773d6d00c7afd89e64304ddd15b2c6411dade7ab7221395723df836",
+        "tools/check_clean.py": "a1e8aeef0e6be69ff8a37b409f9517039a26e67332849f9c0a78c0d9d5bf84f6",
+        "tests/controller.test.mjs": "e3bbec7100d2fec01816d2f646f7410dce8ac951d3dc6f7a372c771314bb1e4d",
+        "tests/edge.test.mjs": "091281df1588b3c0eb3b9c707b85de750661646e9fa323e7d1de78bb6ffa3d13",
+        ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      }
+    },
+    {
+      "id": "EV-N22",
+      "claim": "Node 22 干净复核与 TAP",
+      "paths": [
+        "docs/raw/recheck-20270102/node22/clean.json",
+        "docs/raw/recheck-20270102/node22/tests.tap"
+      ],
+      "sha256": {
+        "docs/raw/recheck-20270102/node22/clean.json": "df8f4ea972131a767a2170e2f97e5fd926a1bb59126c126dcb30bf279c2b9eca",
+        "docs/raw/recheck-20270102/node22/tests.tap": "cd0acb13231058ca5ff0a28e0c2813e6651fe9cad5951fdc6b82e7b5aa584f00"
+      }
+    },
+    {
+      "id": "EV-N26",
+      "claim": "Node 26 干净复核与 TAP",
+      "paths": [
+        "docs/raw/recheck-20270102/node26/clean.json",
+        "docs/raw/recheck-20270102/node26/tests.tap"
+      ],
+      "sha256": {
+        "docs/raw/recheck-20270102/node26/clean.json": "d68e220b597ceb288a8c152eeb2f587cfbf3dbda43d96dea5e73e3293a155991",
+        "docs/raw/recheck-20270102/node26/tests.tap": "864f179c6c6be4953e9afd1543270b515474d27b908ee68c9d7ace73257f8e3d"
+      }
+    },
     {
       "id": "EV-TASK",
       "claim": "三阶段原始需求与范围外事项",
@@ -81,11 +123,11 @@
         "reference/js/app.js"
       ],
       "sha256": {
-        "reference/index.html": "476ba54fda99a3438c852ed59f8159af068e0320211d822c3da26b9ed6afeed6",
+        "reference/index.html": "f09d2e4473b66cf606b5388d11962b5e492aa56f2e426f524c9aeb9fedd7c9b1",
         "reference/styles.css": "ee10d9e955fe89876b013b2aeacb4e41b27399512f9e9f8ad1225c6f9858ad73",
-        "reference/js/core.js": "b9d1418495099afb869221a154a15d271ba954083062c5db2af76f44a4f4ae1e",
-        "reference/js/ai.js": "66ae8c5b1e930aa1462984799132b0c1b9194d1c2973a5d21c42737a4dee4820",
-        "reference/js/app.js": "5f7fcf34df6f96b7c2ef7dfcdcb60afeca2d758118431d0287e7b9ca450dcbef"
+        "reference/js/core.js": "1bfba19d3c50cbe202ed50d70fa82e12394973b5efc677d873b900c9d89398ab",
+        "reference/js/ai.js": "6c74411c4af78c80e0c7bae99e25e897591d0f46922df730fba86ddb34e1fd28",
+        "reference/js/app.js": "931460b59fc7011a648a3b68e94d59f80f884dd7da1d676be6e6fbca91911a14"
       }
     },
     {
@@ -95,17 +137,17 @@
         "docs/reference-guide.md"
       ],
       "sha256": {
-        "docs/reference-guide.md": "f0b1820e935290096998feb6aea4253205bfba9c7384fd838ea8894d57ceac9f"
+        "docs/reference-guide.md": "9378d70cdd10a3afde5e4af9888c61bf03c36420cd72885a18b1b392e8742030"
       }
     },
     {
       "id": "EV-RUBRIC",
-      "claim": "PAIK/卡牌对战题验收标准（100分二元表）",
+      "claim": "PIK10107 卡牌对战题验收标准（100分二元表）",
       "paths": [
         "rubric.md"
       ],
       "sha256": {
-        "rubric.md": "c61fd3b931c45b313b060a7fad4c4de9fced914f7478442410a7db446849cbde"
+        "rubric.md": "282b86732497432f179c79555b67697167b9acb07cb3d0524c751dd1e394ab8e"
       }
     },
     {
@@ -115,19 +157,19 @@
         "acceptance-matrix.md"
       ],
       "sha256": {
-        "acceptance-matrix.md": "fb0562fe533d21e16b1b5be6bf007ad54994c3991f9afd76b0924b83373a62f5"
+        "acceptance-matrix.md": "1902e265603a9cd9af3e3c55976f907edfe00364035f9d9b7427f51d50e933cc"
       }
     },
     {
       "id": "EV-REVIEW",
-      "claim": "作者自评27项评分记录与报告（非平台验收）",
+      "claim": "历史记录 · 作者自评27项评分记录与报告（非平台验收）",
       "paths": [
         "review/scores.json",
         "review/report.md"
       ],
       "sha256": {
         "review/scores.json": "cd5a4e597fc36c8c12c870591f7e2166b53764beb35b51efa2f8a4a761899670",
-        "review/report.md": "bf7e5a936b8e84ff4dc6f540e07830bd66d261c65a2f9aeafd8c90458b551f23"
+        "review/report.md": "fd8f63faf25d8cc81c0f01adf2fe244bd9ba74cce914a0cf26529a6fac99c726"
       }
     },
     {
@@ -141,7 +183,7 @@
       "sha256": {
         "tests/core.test.mjs": "6ce2e0f768e4c6cc66a2205923fce4326a53883b2f374adc4e29191fba2b4ce3",
         "tests/ai.test.mjs": "272a4eaf0b7ccfb7f9f6df59b3604b04aef8fea5f24cda7891c386ebcaf98126",
-        "tests/stats.mjs": "018949d98e8c15ee1bc15177513d74bc9cbe74a1d659c0552a23ce8a57ecfc3c"
+        "tests/stats.mjs": "318f59f92e852c16c539b4c9b34924b07fbc73d2c8a3388ff38d1f6f384d1212"
       }
     },
     {
@@ -151,12 +193,12 @@
         "tests/ui_smoke.py"
       ],
       "sha256": {
-        "tests/ui_smoke.py": "3b432e7ad153105cf5560453d38c02b51583cf1ca92800b6037dfa0da85228ef"
+        "tests/ui_smoke.py": "6cd40688eda3c67d80356f7176d9cb536c7d4d65909685b73f6a72ac62c8329a"
       }
     },
     {
       "id": "EV-RAW-01",
-      "claim": "Node 22 原始 TAP：22 tests 22 pass 0 fail exit0",
+      "claim": "历史记录 · Node 22 原始 TAP：22 tests 22 pass 0 fail exit0",
       "paths": [
         "docs/raw/node-tests-node22.txt"
       ],
@@ -166,7 +208,7 @@
     },
     {
       "id": "EV-RAW-02",
-      "claim": "Node 26 原始 TAP：22 tests 22 pass 0 fail exit0",
+      "claim": "历史记录 · Node 26 原始 TAP：22 tests 22 pass 0 fail exit0",
       "paths": [
         "docs/raw/node-tests.txt"
       ],
@@ -176,7 +218,7 @@
     },
     {
       "id": "EV-RAW-03",
-      "claim": "UI 24/24 checks PASS JSON：无 page/console error",
+      "claim": "历史记录 · UI 24/24 checks PASS JSON：无 page/console error",
       "paths": [
         "docs/raw/ui-smoke.json"
       ],
@@ -186,7 +228,7 @@
     },
     {
       "id": "EV-RAW-04",
-      "claim": "24/120 种子确定性、终止和结果统计",
+      "claim": "历史记录 · 24/120 种子确定性、终止和结果统计",
       "paths": [
         "docs/raw/ai-invariants.json"
       ],
@@ -196,7 +238,7 @@
     },
     {
       "id": "EV-SHOT-01",
-      "claim": "桌面初始牌桌实拍",
+      "claim": "历史记录 · 桌面初始牌桌实拍",
       "paths": [
         "docs/raw/screenshots/01-start.png"
       ],
@@ -206,7 +248,7 @@
     },
     {
       "id": "EV-SHOT-02",
-      "claim": "规则对话框（十张牌）实拍",
+      "claim": "历史记录 · 规则对话框（十张牌）实拍",
       "paths": [
         "docs/raw/screenshots/02-rules.png"
       ],
@@ -216,7 +258,7 @@
     },
     {
       "id": "EV-SHOT-03",
-      "claim": "seed-1 开局实拍（玩家胜路径）",
+      "claim": "历史记录 · seed-1 开局实拍（玩家胜路径）",
       "paths": [
         "docs/raw/screenshots/03-opening-seed-1.png"
       ],
@@ -226,7 +268,7 @@
     },
     {
       "id": "EV-SHOT-04",
-      "claim": "中盘对局/护盾星印灯芯状态实拍",
+      "claim": "历史记录 · 中盘对局/护盾星印灯芯状态实拍",
       "paths": [
         "docs/raw/screenshots/04-mid-duel.png"
       ],
@@ -236,7 +278,7 @@
     },
     {
       "id": "EV-SHOT-05",
-      "claim": "胜利/结算结果对话框实拍",
+      "claim": "历史记录 · 胜利/结算结果对话框实拍",
       "paths": [
         "docs/raw/screenshots/05-victory.png"
       ],
@@ -246,7 +288,7 @@
     },
     {
       "id": "EV-SHOT-06",
-      "claim": "败局/结算结果对话框实拍",
+      "claim": "历史记录 · 败局/结算结果对话框实拍",
       "paths": [
         "docs/raw/screenshots/06-defeat.png"
       ],
@@ -256,7 +298,7 @@
     },
     {
       "id": "EV-SHOT-07",
-      "claim": "390×844 移动端竖屏实拍",
+      "claim": "历史记录 · 390×844 移动端竖屏实拍",
       "paths": [
         "docs/raw/screenshots/07-mobile.png"
       ],
@@ -276,13 +318,13 @@
     },
     {
       "id": "EV-VERIFY",
-      "claim": "环境、命令、实测结果和复现步骤",
+      "claim": "历史记录 · 环境、命令、实测结果和复现步骤",
       "paths": [
         "docs/verification.md",
         "docs/raw/verify-bundle.txt"
       ],
       "sha256": {
-        "docs/verification.md": "64a9962fdd91cd80b6e95fd55215f3d827a762259009053aa3a87be3ca6ca929",
+        "docs/verification.md": "a912d95365d52507874882a0f7efd882c9c9842a07b4118bfd00fb02cf44f521",
         "docs/raw/verify-bundle.txt": "8ba0c1d339b49fa89f2f3a590a65a9fd848e355949abc2d8cf8d4e49a9da4770"
       }
     },
@@ -295,9 +337,9 @@
         "tools/make_evidence_index.py"
       ],
       "sha256": {
-        "tools/verify_bundle.py": "82dd4be8364c61c2cf50ddbff122f99becc7aed3b437ecae4af4b610d1b6814d",
-        "tools/make_manifest.py": "6f5971aa3378bdd25fcf5a203c1b8485f33afbe7fcce45bd19b6226eb4dd732f",
-        "tools/make_evidence_index.py": "e133c69ad22ce62ffb31951733174e1b9d3b7761474596411e70fbededc36882"
+        "tools/verify_bundle.py": "da7ea7e496b4083b136e79154b81be4a38d140f10e3eb5fda9e8d2358ca5264b",
+        "tools/make_manifest.py": "0202263a13b3f28bbb2b3df1e7d04acb1893a0fb830b7fc4f67df1827ced1841",
+        "tools/make_evidence_index.py": "f8590fdbc7e2f38850daa7f96e1cdec2f1cc928e17439a959347e6d36165f94e"
       }
     },
     {
@@ -347,7 +389,7 @@
         ".gitignore"
       ],
       "sha256": {
-        "package.json": "c26e56296c78c6900cf01d4d393fd036608f8a9b55ee1da337b268cf93594403",
+        "package.json": "074d36812cbbd72a0daca04d1e9c8c11c8b7bfa5b43dc9183e7e9d5ba8c4d485",
         ".gitignore": "fd1fd0afce1433e12a815e4be883769d2c326a9a9c52eae2ae2d6f736e057f51"
       }
     }

@@ -9,6 +9,8 @@
 159.0.8154.113，可用测试用的 Chromium）。所有命令从题包根目录执行；在干净的临时用户目录解压
 新副本后复核，缓存与旧状态不算。
 
+2027-01-02 补充取证方法见 [复核记录](docs/recheck.md)。Q01 保留原 22 项门槛，另外 10 项检验边界和控制器。Q02 与视觉项需对受评版本重新检查。历史截图可供比较，不能直接作为当前版得分。
+
 ## A. 功能 — 40 分
 
 | 编号 | 分值 | 是/否判定条件（全满足才“是”） | 取法 / 证据 |
@@ -18,7 +20,7 @@
 | F03 ★ | 4 | 结束回合切到对手；AI 行动完回到你；每自己回合抽 1；灯芯上限严格 3→4→5 后封顶 5、回合回满不结转；对手回合不给你回满。 | 同 F02 的 turn progression 测试；UI 的 E/出牌+AIturn 等待断言。 |
 | F04 ★ | 7 | 十张牌效果与 `assets/input/card-sheet.csv` 完全一致（伤害、盾、抽牌、星印获得/消耗阈值、多段伤害与提前 KO）。 | `tests/core.test.mjs` 的 spark/candle/mirror/firefly/star_spring/ignite/long_night/thousand/twin_moon/path_lamp 各测试；`reference/js/core.js`。 |
 | F05 ★ | 4 | 护盾先吸收、溢出才扣血且不能为负；自己的下回合开始清零，回合外仍生效；多段伤害逐段结算。 | `core.test.mjs` 的 spark_slash、candle_guard…、twin_moon、shield reset。 |
-| F06 ★ | 3 | 星印 ≥2 才使燃印变 9 并消耗 2；≥1 才使长夜灯变 13 并消耗 1；千灯终幕造成 10+3×全部星印并清空；不足条件不消耗。 | `core.test.mjs` 的 ignite/long_night、thousand_lanterns。 |
+| F06 ★ | 3 | 星印 ≥2 才使燃印变 9 并消耗 2；≥1 才使长夜灯变 13 并消耗 1；千灯终幕按 10+3×全部星印计算再按阶段 2 第 7 条封顶 30，并清空星印；不足条件不消耗。 | `core.test.mjs` 的 ignite/long_night、thousand_lanterns 及 `edge.test.mjs` 上限测试。 |
 | F07 ★ | 3 | 本回合第 3 张牌**结算后**（未击破时）+1 护盾并抽 1；每回合仅一次；第 4 张不再触发；护盾同时受消退规则约束。 | `core.test.mjs` 的 path_lamp/三灯和鸣测试。 |
 | F08 ★ | 3 | 生命归零立即结束，不能继续出牌/结束回合；第 24 回合结束按 HP→护盾→星印→平局裁决；结束弹结果对话框并有可用重开。 | `core.test.mjs` 的 endTurn/end cap、describeWinner；`ui_smoke.py` 结果弹窗。 |
 | F09 ★ | 4 | AI 只选合法牌/合法结束时返回 null；确定性；同分取最小下标；不读取未来牌库/不随机/不用时间；遇可击杀先击杀。 | `tests/ai.test.mjs` 的 legal、tie break、lethal、wrong turn、determinism、invariants。 |

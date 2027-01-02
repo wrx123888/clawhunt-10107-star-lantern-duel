@@ -5,7 +5,7 @@
   "type": "module",
   "description": "PIK10107 星灯牌局 — deterministic, dependency-free card duel reference implementation",
   "scripts": {
-    "test": "node --test tests/core.test.mjs tests/ai.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/ai.test.mjs tests/edge.test.mjs tests/controller.test.mjs",
     "stats": "node tests/stats.mjs"
   }
 }

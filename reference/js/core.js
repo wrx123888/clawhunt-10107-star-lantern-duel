@@ -121,6 +121,26 @@ export function getCard(id) {
   return card;
 }
 
+// One-ply choice sees the actor's hand and public combat values only.
+const PREVIEW = Symbol("blind draw");
+
+export function previewAction(state, actor, index) {
+  const players = {};
+  for (const side of [actor, other(actor)]) {
+    const { hp, shield, wick, sigil } = state.players[side];
+    players[side] = { hp, shield, wick, sigil };
+  }
+  players[actor].hand = state.players[actor].hand.slice();
+  players[actor].discard = [];
+  const result = {
+    [PREVIEW]: true, players, log: [], nextLogSeq: 1,
+    turn: state.turn, active: state.active, winner: state.winner,
+    playedThisTurn: state.playedThisTurn, comboTriggered: state.comboTriggered,
+  };
+  playCard(result, actor, index);
+  return result;
+}
+
 /**
  * Draw n cards for p (top of deck is the last element).
  * When the draw pile is empty, the discard pile is shuffled back with a
@@ -128,6 +148,13 @@ export function getCard(id) {
  */
 function drawCards(state, p, n) {
   const pl = state.players[p];
+  if (state[PREVIEW]) {
+    // With 20 cards conserved, all cards outside the hand are drawable,
+    // including the played card. Only hand size enters scoreAfter.
+    const unknown = Array(Math.min(n, DECK_IDS.length - pl.hand.length)).fill(null);
+    pl.hand.push(...unknown);
+    return unknown;
+  }
   const drawn = [];
   for (let i = 0; i < n; i++) {
     if (pl.deck.length === 0) {
@@ -187,6 +214,7 @@ export function createGame(seed = GAME_ID) {
 
 export function isPlayable(state, handIndex, actor = state.active) {
   if (state.winner || state.active !== actor) return false;
+  if (!Number.isInteger(handIndex) || handIndex < 0 || handIndex >= state.players[actor].hand.length) return false;
   const id = state.players[actor].hand[handIndex];
   return Boolean(id) && getCard(id).cost <= state.players[actor].wick;
 }
@@ -203,6 +231,7 @@ export function playableIndices(state, actor = state.active) {
 function dealDamage(state, actor, amount, source) {
   if (state.winner) return { amount: 0, absorbed: 0, hpLost: 0 };
   const foe = state.players[other(actor)];
+  amount = Math.min(START_HP, amount);
   const absorbed = Math.min(foe.shield, amount);
   foe.shield -= absorbed;
   const hpLost = Math.min(foe.hp, amount - absorbed);
@@ -218,6 +247,7 @@ function dealDamage(state, actor, amount, source) {
 }
 
 function gainShield(state, actor, amount, source) {
+  amount = Math.min(START_HP - state.players[actor].shield, amount);
   state.players[actor].shield += amount;
   addLog(state, actor, "shield", `${actorName(actor)} 的${source}获得 ${amount} 点护盾（当前 ${state.players[actor].shield}）。`);
 }
@@ -295,9 +325,10 @@ export function playCard(state, actor, handIndex) {
   let drawnByCombo = 0;
   if (!state.winner && state.playedThisTurn === 3 && !state.comboTriggered) {
     state.comboTriggered = true;
-    me.shield += 1;
+    const gained = Math.min(1, START_HP - me.shield);
+    me.shield += gained;
     drawnByCombo = drawCards(state, actor, 1).length;
-    addLog(state, actor, "combo", `${actorName(actor)} 触发「三灯和鸣」：获得 1 点护盾，抽 1 张牌。`);
+    addLog(state, actor, "combo", `${actorName(actor)} 触发「三灯和鸣」：获得 ${gained} 点护盾，抽 ${drawnByCombo} 张牌。`);
   }
   return { id, name: card.name, cost: card.cost, drawnByCombo };
 }
@@ -305,15 +336,16 @@ export function playCard(state, actor, handIndex) {
 function judgeByTimeout(state) {
   const a = state.players.you;
   const b = state.players.rival;
-  let winner = "draw";
-  if (a.hp !== b.hp) winner = a.hp > b.hp ? "you" : "rival";
-  else if (a.shield !== b.shield) winner = a.shield > b.shield ? "you" : "rival";
-  else if (a.sigil !== b.sigil) winner = a.sigil > b.sigil ? "you" : "rival";
+  let winner = "draw", reason = "双方势均力敌，平局";
+  for (const [key, label] of [["hp", "生命"], ["shield", "护盾"], ["sigil", "星印"]]) {
+    if (a[key] === b[key]) continue;
+    winner = a[key] > b[key] ? "you" : "rival";
+    reason = `${actorName(winner)}的${label}较高（织星 ${a[key]} / 潮影 ${b[key]}），${actorName(winner)}获胜`;
+    break;
+  }
   state.winner = winner;
   state.endReason = "turn_cap";
-  const text = winner === "draw"
-    ? `达到 ${TURN_CAP} 回合上限，双方势均力敌，平局。`
-    : `达到 ${TURN_CAP} 回合上限，按生命 → 护盾 → 星印裁决，${actorName(winner)} 获胜。`;
+  const text = `达到 ${TURN_CAP} 回合上限，${reason}。`;
   addLog(state, "system", "timeout", text);
   return winner;
 }

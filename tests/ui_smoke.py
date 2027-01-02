@@ -2,11 +2,13 @@
 
 Requires Python 3.12+, playwright, and a local Chrome installation.
 Start `python -m http.server 8765 --bind 127.0.0.1 --directory reference`,
-then run `python tests/ui_smoke.py`.
+then run `python tests/ui_smoke.py` (temporary output) or pass --out NEW_DIR.
 """
 
 from __future__ import annotations
 
+import argparse
+import tempfile
 import datetime as dt
 import json
 import os
@@ -14,11 +16,8 @@ import time
 from pathlib import Path
 from urllib.parse import quote
 
-from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-SHOTS = ROOT / "docs" / "raw" / "screenshots"
-REPORT = ROOT / "docs" / "raw" / "ui-smoke.json"
 LOCAL_HOST = os.environ.get("STARLANTERN_HOST", "127.0.0.1")
 LOCAL_PORT = os.environ.get("STARLANTERN_PORT", "8765")
 BASE = os.environ.get("STARLANTERN_URL", f"http://{LOCAL_HOST}:{LOCAL_PORT}").rstrip("/")
@@ -103,9 +102,25 @@ def check(condition, message, name, detail=None, checks=None):
         checks.append({"name": name, "ok": True, "detail": detail or message})
 
 
+def output_dir(path=None):
+    target = Path(path).expanduser().resolve() if path else Path(tempfile.mkdtemp(prefix="starlight-ui-")).resolve()
+    if target == ROOT or ROOT in target.parents:
+        raise ValueError("Use a new directory outside the package to preserve evidence")
+    target.mkdir(parents=True, exist_ok=True)
+    if any(target.iterdir()):
+        raise ValueError("Output directory must be empty")
+    return target
+
+
 def main():
-    SHOTS.mkdir(parents=True, exist_ok=True)
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", help="empty output directory outside the package")
+    out = output_dir(parser.parse_args().out)
+    SHOTS = out / "screenshots"
+    REPORT = out / "ui-smoke.json"
+    SHOTS.mkdir()
+    print("UI evidence directory:", out, flush=True)
+    from playwright.sync_api import sync_playwright
     checks = []
     page_errors = []
     console_errors = []
@@ -153,7 +168,7 @@ def main():
         check(page.locator("#your-hp").inner_text() == "30" and page.locator("#rival-hp").inner_text() == "30",
               "both health values are 30", "initial-hp", None, checks)
         page.screenshot(path=str(SHOTS / "01-start.png"), full_page=False)
-        screenshots.append(str((SHOTS / "01-start.png").relative_to(ROOT)).replace("\\", "/"))
+        screenshots.append(str((SHOTS / "01-start.png").relative_to(out)).replace("\\", "/"))
 
         # Rules dialog
         page.locator("#rules-open").click()
@@ -161,7 +176,7 @@ def main():
         check(page.locator("#rules-cards .rule-card-line").count() == 10,
               "rules dialog renders all ten cards", "rules-dialog", None, checks)
         page.screenshot(path=str(SHOTS / "02-rules.png"), full_page=False)
-        screenshots.append(str((SHOTS / "02-rules.png").relative_to(ROOT)).replace("\\", "/"))
+        screenshots.append(str((SHOTS / "02-rules.png").relative_to(out)).replace("\\", "/"))
         page.locator('[data-close="rules-dialog"]').click()
         check(page.locator("#rules-dialog").get_attribute("open") is None, "rules dialog closes", "rules-close", None, checks)
 
@@ -170,20 +185,20 @@ def main():
         page.wait_for_function("window.__starLantern && window.__starLantern.getState()")
         page.wait_for_selector("#hand .card")
         page.screenshot(path=str(SHOTS / "03-opening-seed-1.png"), full_page=False)
-        screenshots.append(str((SHOTS / "03-opening-seed-1.png").relative_to(ROOT)).replace("\\", "/"))
+        screenshots.append(str((SHOTS / "03-opening-seed-1.png").relative_to(out)).replace("\\", "/"))
         # Take a screenshot after the first legal play, before ending the turn.
         first_choice = ai_choice(page)
         if first_choice is not None:
             page.locator(f'#hand .card[data-index="{first_choice}"]').click()
             page.wait_for_timeout(80)
             page.screenshot(path=str(SHOTS / "04-mid-duel.png"), full_page=False)
-            screenshots.append(str((SHOTS / "04-mid-duel.png").relative_to(ROOT)).replace("\\", "/"))
+            screenshots.append(str((SHOTS / "04-mid-duel.png").relative_to(out)).replace("\\", "/"))
         final = play_to_end(page)
         check(final["winner"] == "you", "seed-1 finishes in a player victory via the real UI", "victory", {"turn": final["turn"], "hp": [final["players"]["you"]["hp"], final["players"]["rival"]["hp"]]}, checks)
         check(page.locator("#result-title").inner_text() == "胜利", "victory dialog shows 胜利", "victory-title", None, checks)
         check(page.locator("#result-stats dd").count() == 6, "result dialog contains six stats", "victory-stats", None, checks)
         page.screenshot(path=str(SHOTS / "05-victory.png"), full_page=False)
-        screenshots.append(str((SHOTS / "05-victory.png").relative_to(ROOT)).replace("\\", "/"))
+        screenshots.append(str((SHOTS / "05-victory.png").relative_to(out)).replace("\\", "/"))
         check(page.locator("#log-list li").count() > 0, "battle log has entries", "battle-log", None, checks)
         check(page.locator("#log-list li").last.inner_text().strip() != "", "last log entry has text", "battle-log-last", None, checks)
 
@@ -229,7 +244,7 @@ def main():
         check(final2["winner"] in ("rival", "draw"), "default seed reaches non-victory end path too", "defeat-path", {"winner": final2["winner"], "turn": final2["turn"]}, checks)
         check(page.locator("#result-dialog").get_attribute("open") is not None, "defeat/draw dialog opens", "defeat-dialog", None, checks)
         page.screenshot(path=str(SHOTS / "06-defeat.png"), full_page=False)
-        screenshots.append(str((SHOTS / "06-defeat.png").relative_to(ROOT)).replace("\\", "/"))
+        screenshots.append(str((SHOTS / "06-defeat.png").relative_to(out)).replace("\\", "/"))
 
         # Mobile layout, no horizontal overflow.
         mobile = context.new_page()
@@ -240,7 +255,7 @@ def main():
         overflow = mobile.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(overflow <= 1, "mobile layout has no horizontal overflow", "mobile-overflow", {"overflow": overflow}, checks)
         mobile.screenshot(path=str(SHOTS / "07-mobile.png"), full_page=True)
-        screenshots.append(str((SHOTS / "07-mobile.png").relative_to(ROOT)).replace("\\", "/"))
+        screenshots.append(str((SHOTS / "07-mobile.png").relative_to(out)).replace("\\", "/"))
         mobile.close()
 
         # local-only requests (data: URLs are not network requests and do not appear in request events).

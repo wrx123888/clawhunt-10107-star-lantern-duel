@@ -1,4 +1,6 @@
-# 验证报告 · PIK10107《星灯牌局》v1.0.0
+# 验证报告 · PIK10107《星灯牌局》v1.0.0（历史版本）
+
+> 本页保留早期测量与自评。静态服务命令已统一。现版的文件大小、校验范围、启动及复测步骤以 [2027-01-02 修订记录](recheck.md) 为准。历史 Chrome 记录的实际时间见 `ui-smoke.json`，本轮未重新进行视觉评分。
 
 本页是**作者实际运行**的自然语言索引；原始 TAP/JSON/截图保存在 `docs/raw/`。
 “验证通过”只表示本包的脚本与本地环境实测结果，不是 ClawHunt 平台的验收/付款结论。
@@ -37,7 +39,7 @@ node tests/stats.mjs
 ### B. UI 冒烟（真实 Chrome、本地 HTTP）
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+python -m http.server 8765 --bind 127.0.0.1 --directory reference
 python tests/ui_smoke.py
 ```
 
@@ -90,15 +92,5 @@ python -X utf8 tools/verify_bundle.py
 （N 为该次实际计数）。验证器检查：清单格式/唯一性/完整性/逐文件 SHA-256、必需文件、
 四件套结构、reference 恰好5个文件且≤80KB、证据索引每个路径存在、无密钥/邮箱/个人路径模式、
 参考实现无 `Math.random`/时/ DOM API、日志标记、统计计数。
-`MANIFEST.sha256` 有意不覆盖自身、生成在后的 `docs/raw/verify-bundle.txt`、`.git` 与缓存；
+原版 `MANIFEST.sha256` 有意不覆盖自身、生成在后的 `docs/raw/verify-bundle.txt`、`.git` 与缓存；
 其余所有包文件（包括本报告、证据索引、来源表）均覆盖。
-
-## 3. 可复现的最短路径
-
-1. 解压后从根运行 `node --test tests/core.test.mjs tests/ai.test.mjs`（Node22或更新）→ 22/22。
-2. 在根开 `python -m http.server 8765 --bind 127.0.0.1`；在浏览器打开该本机服务器的 8765 端口及 `/reference/` 路径即试玩；想复现玩家胜局加 `?seed=seed-1`。这是本地复现地址，不是在线交付链接。
-3. （可选）`python tests/ui_smoke.py` 需 Python Playwright 和 Chrome；会重新生成截图/JSON。
-4. `python -X utf8 tools/verify_bundle.py` 从头核验哈希和证据。
-
-**边界**：未把内部自评当作平台验收；未上传或调用外部支付；未声称通过 WCAG 认证；
-未销售或含有真实奖品；试玩/统计数据仅来自本目录脚本。
