@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ENTRIES = [
     ("EV-CLEAN", "2027-01-02 干净副本与复核命令", ["docs/recheck.md", "tools/check_clean.py",
         "tests/controller.test.mjs", "tests/edge.test.mjs", ".gitattributes"]),
+    ("EV-ROUNDS", "固定输入逐步核对胜负两局", ["tools/replay_rounds.mjs", "docs/raw/recheck-20270102/rounds.json"]),
     ("EV-N22", "Node 22 干净复核与 TAP", ["docs/raw/recheck-20270102/node22/clean.json", "docs/raw/recheck-20270102/node22/tests.tap"]),
     ("EV-N26", "Node 26 干净复核与 TAP", ["docs/raw/recheck-20270102/node26/clean.json", "docs/raw/recheck-20270102/node26/tests.tap"]),
     ("EV-TASK", "三阶段原始需求与范围外事项", ["task.md"]),

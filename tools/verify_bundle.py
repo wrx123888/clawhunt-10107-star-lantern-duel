@@ -11,6 +11,7 @@ checks pass. This is an internal evidence audit, not ClawHunt's acceptance resul
 from __future__ import annotations
 
 import argparse
+from html.parser import HTMLParser
 import hashlib
 import json
 import re
@@ -131,7 +132,7 @@ def main() -> int:
     ev = json.loads(ev_path.read_text(encoding="utf-8")) if ev_path.is_file() else {}
     check(isinstance(ev.get("entries"), list) and len(ev["entries"]) >= 20, "evidence index has >=20 entries")
     labels = [row["id"] for row in ev.get("entries", [])]
-    check(len(labels) == len(set(labels)) and {"EV-CLEAN","EV-N22","EV-N26"}.issubset(labels), "evidence IDs")
+    check(len(labels) == len(set(labels)) and {"EV-CLEAN","EV-N22","EV-N26","EV-ROUNDS"}.issubset(labels), "evidence IDs")
     for entry in ev.get("entries", []):
         paths = entry.get("paths", [])
         expected = set(paths) - {"SOURCES.md", "MANIFEST.sha256"}
@@ -165,6 +166,50 @@ def main() -> int:
               and sum(v > 0 for v in stats["outcomes"].values()) >= 2, name + " Q03 invariants")
         check(stats["terminationSeeds"] == sum(stats["endReasons"].values()) == 120
               and 1 <= stats["minTurns"] <= stats["maxTurns"] <= 24, name + " Q03 termination")
+    rounds = json.loads((ROOT / "docs/raw/recheck-20270102/rounds.json").read_text(encoding="utf-8"))
+    check(len(rounds) == 2, "both fixed-input matches present")
+    for game, expected_end in zip(rounds, [("seed-1", 6, 5, "you", 11, 0), ("PIK10107", 17, 10, "rival", 0, 3)]):
+        final = game["final"]
+        check((game["seed"], len(game["steps"]), final["turn"], final["winner"],
+               final["you"]["hp"], final["rival"]["hp"]) == expected_end, "fixed-input final: " + game["seed"])
+        check(game["input"] == [s["key"] for s in game["steps"]] and final == game["steps"][-1]["after"]
+              and final["endReason"] == "ko", "complete input trace: " + game["seed"])
+        check(all((s["key"] == "E" and isinstance(s["reply"], list)) or
+                  (isinstance(s["key"], int) and 1 <= s["key"] <= len(s["hand"])
+                   and s["play"]["id"] == s["hand"][s["key"] - 1]) for s in game["steps"]),
+              "hand positions: " + game["seed"])
+
+    # Structural checks only. They do not exercise a layout engine or replace Q02.
+    class StaticMarkup(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.nodes = []
+
+        def handle_starttag(self, tag, attrs):
+            self.nodes.append((tag, dict(attrs)))
+
+    page = StaticMarkup()
+    page.feed((ref_dir / "index.html").read_text(encoding="utf-8"))
+    page.close()
+    ids = [attrs["id"] for _, attrs in page.nodes if "id" in attrs]
+    check(len(ids) == len(set(ids)) and len(ids) > 0, "unique HTML IDs")
+    app = (ref_dir / "js/app.js").read_text(encoding="utf-8")
+    wanted = set(re.findall(r'\$\("([^"]+)"\)', app))
+    suffixes = re.findall(r'\$\(`\$\{prefix\}-(.*?)`\)', app)
+    prefixes = re.findall(r'setMeter\("[^"]+", "([^"]+)"\)', app)
+    wanted.update(prefix + "-" + suffix for prefix in prefixes for suffix in suffixes)
+    check(set(prefixes) == {"your", "rival"} and len(suffixes) == 8 and len(wanted) >= 40
+          and wanted.issubset(ids), "controller HTML targets including both meters")
+    dialogs = {attrs["id"] for tag, attrs in page.nodes if tag == "dialog"}
+    check(dialogs == {"rules-dialog", "result-dialog"} ==
+          {a["data-close"] for t, a in page.nodes if t == "button" and "data-close" in a},
+          "rules and result close targets")
+    check(any(t == "meta" and a.get("name") == "viewport" and "width=device-width" in a.get("content", "")
+              for t, a in page.nodes), "mobile viewport metadata")
+    css = (ref_dir / "styles.css").read_text(encoding="utf-8")
+    check(all(q in css for q in ("max-width: 1050px", "max-width: 700px", "prefers-reduced-motion: reduce")),
+          "responsive and reduced motion CSS rules present")
+
     ui = json.loads((ROOT / "docs/raw/ui-smoke.json").read_text(encoding="utf-8"))
     check(len(ui["checks"]) >= 24 and all(c["ok"] for c in ui["checks"]) and not ui["console_errors"]
           and not ui["page_errors"] and len(ui["screenshots"]) == 7, "historical UI record")

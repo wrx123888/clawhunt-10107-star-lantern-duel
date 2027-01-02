@@ -1,0 +1,875 @@
+[
+  {
+    "seed": "seed-1",
+    "input": [
+      2,
+      "E",
+      1,
+      "E",
+      3,
+      1
+    ],
+    "opening": {
+      "turn": 1,
+      "active": "you",
+      "you": {
+        "hp": 30,
+        "shield": 0,
+        "sigil": 0,
+        "wick": 3
+      },
+      "rival": {
+        "hp": 30,
+        "shield": 0,
+        "sigil": 0,
+        "wick": 3
+      },
+      "winner": null,
+      "endReason": null
+    },
+    "steps": [
+      {
+        "step": 1,
+        "turn": 1,
+        "key": 2,
+        "hand": [
+          "thousand_lanterns",
+          "long_night_lamp",
+          "ignite_sigil",
+          "star_spring",
+          "twin_moon"
+        ],
+        "play": {
+          "id": "long_night_lamp",
+          "name": "长夜灯",
+          "cost": 3
+        },
+        "after": {
+          "turn": 1,
+          "active": "you",
+          "you": {
+            "hp": 30,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 21,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 3
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "key": "E",
+        "hand": [
+          "thousand_lanterns",
+          "ignite_sigil",
+          "star_spring",
+          "twin_moon"
+        ],
+        "reply": [
+          "long_night_lamp",
+          "path_lamp"
+        ],
+        "after": {
+          "turn": 3,
+          "active": "you",
+          "you": {
+            "hp": 21,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 4
+          },
+          "rival": {
+            "hp": 21,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 3,
+        "turn": 3,
+        "key": 1,
+        "hand": [
+          "thousand_lanterns",
+          "ignite_sigil",
+          "star_spring",
+          "twin_moon",
+          "firefly_scout"
+        ],
+        "play": {
+          "id": "thousand_lanterns",
+          "name": "千灯终幕",
+          "cost": 4
+        },
+        "after": {
+          "turn": 3,
+          "active": "you",
+          "you": {
+            "hp": 21,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 11,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 4,
+        "turn": 3,
+        "key": "E",
+        "hand": [
+          "ignite_sigil",
+          "star_spring",
+          "twin_moon",
+          "firefly_scout"
+        ],
+        "reply": [
+          "thousand_lanterns"
+        ],
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 11,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 5
+          },
+          "rival": {
+            "hp": 11,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 5,
+        "turn": 5,
+        "key": 3,
+        "hand": [
+          "ignite_sigil",
+          "star_spring",
+          "twin_moon",
+          "firefly_scout",
+          "path_lamp"
+        ],
+        "play": {
+          "id": "twin_moon",
+          "name": "双月回响",
+          "cost": 2
+        },
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 11,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 3
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 6,
+        "turn": 5,
+        "key": 1,
+        "hand": [
+          "ignite_sigil",
+          "star_spring",
+          "firefly_scout",
+          "path_lamp"
+        ],
+        "play": {
+          "id": "ignite_sigil",
+          "name": "燃印",
+          "cost": 1
+        },
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 11,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 2
+          },
+          "rival": {
+            "hp": 0,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "winner": "you",
+          "endReason": "ko"
+        }
+      }
+    ],
+    "final": {
+      "turn": 5,
+      "active": "you",
+      "you": {
+        "hp": 11,
+        "shield": 0,
+        "sigil": 0,
+        "wick": 2
+      },
+      "rival": {
+        "hp": 0,
+        "shield": 0,
+        "sigil": 0,
+        "wick": 0
+      },
+      "winner": "you",
+      "endReason": "ko"
+    }
+  },
+  {
+    "seed": "PIK10107",
+    "input": [
+      1,
+      1,
+      "E",
+      3,
+      4,
+      "E",
+      4,
+      1,
+      3,
+      1,
+      "E",
+      1,
+      1,
+      "E",
+      1,
+      1,
+      "E"
+    ],
+    "opening": {
+      "turn": 1,
+      "active": "you",
+      "you": {
+        "hp": 30,
+        "shield": 0,
+        "sigil": 0,
+        "wick": 3
+      },
+      "rival": {
+        "hp": 30,
+        "shield": 0,
+        "sigil": 0,
+        "wick": 3
+      },
+      "winner": null,
+      "endReason": null
+    },
+    "steps": [
+      {
+        "step": 1,
+        "turn": 1,
+        "key": 1,
+        "hand": [
+          "long_night_lamp",
+          "path_lamp",
+          "firefly_scout",
+          "star_spring",
+          "thousand_lanterns"
+        ],
+        "play": {
+          "id": "long_night_lamp",
+          "name": "长夜灯",
+          "cost": 3
+        },
+        "after": {
+          "turn": 1,
+          "active": "you",
+          "you": {
+            "hp": 30,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 21,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 3
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "key": 1,
+        "hand": [
+          "path_lamp",
+          "firefly_scout",
+          "star_spring",
+          "thousand_lanterns"
+        ],
+        "play": {
+          "id": "path_lamp",
+          "name": "引灯",
+          "cost": 0
+        },
+        "after": {
+          "turn": 1,
+          "active": "you",
+          "you": {
+            "hp": 30,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 21,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 3
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "key": "E",
+        "hand": [
+          "firefly_scout",
+          "star_spring",
+          "thousand_lanterns",
+          "mirror_tide"
+        ],
+        "reply": [
+          "twin_moon",
+          "firefly_scout",
+          "path_lamp",
+          "path_lamp"
+        ],
+        "after": {
+          "turn": 3,
+          "active": "you",
+          "you": {
+            "hp": 19,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 4
+          },
+          "rival": {
+            "hp": 21,
+            "shield": 1,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 4,
+        "turn": 3,
+        "key": 3,
+        "hand": [
+          "firefly_scout",
+          "star_spring",
+          "thousand_lanterns",
+          "mirror_tide",
+          "path_lamp"
+        ],
+        "play": {
+          "id": "thousand_lanterns",
+          "name": "千灯终幕",
+          "cost": 4
+        },
+        "after": {
+          "turn": 3,
+          "active": "you",
+          "you": {
+            "hp": 19,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 12,
+            "shield": 0,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 5,
+        "turn": 3,
+        "key": 4,
+        "hand": [
+          "firefly_scout",
+          "star_spring",
+          "mirror_tide",
+          "path_lamp"
+        ],
+        "play": {
+          "id": "path_lamp",
+          "name": "引灯",
+          "cost": 0
+        },
+        "after": {
+          "turn": 3,
+          "active": "you",
+          "you": {
+            "hp": 19,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 12,
+            "shield": 0,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 6,
+        "turn": 3,
+        "key": "E",
+        "hand": [
+          "firefly_scout",
+          "star_spring",
+          "mirror_tide",
+          "twin_moon"
+        ],
+        "reply": [
+          "twin_moon",
+          "ignite_sigil",
+          "candle_guard"
+        ],
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 8,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 5
+          },
+          "rival": {
+            "hp": 12,
+            "shield": 5,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 7,
+        "turn": 5,
+        "key": 4,
+        "hand": [
+          "firefly_scout",
+          "star_spring",
+          "mirror_tide",
+          "twin_moon",
+          "firefly_scout"
+        ],
+        "play": {
+          "id": "twin_moon",
+          "name": "双月回响",
+          "cost": 2
+        },
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 8,
+            "shield": 0,
+            "sigil": 0,
+            "wick": 3
+          },
+          "rival": {
+            "hp": 9,
+            "shield": 0,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 8,
+        "turn": 5,
+        "key": 1,
+        "hand": [
+          "firefly_scout",
+          "star_spring",
+          "mirror_tide",
+          "firefly_scout"
+        ],
+        "play": {
+          "id": "firefly_scout",
+          "name": "萤巡",
+          "cost": 1
+        },
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 8,
+            "shield": 0,
+            "sigil": 1,
+            "wick": 2
+          },
+          "rival": {
+            "hp": 6,
+            "shield": 0,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 9,
+        "turn": 5,
+        "key": 3,
+        "hand": [
+          "star_spring",
+          "mirror_tide",
+          "firefly_scout"
+        ],
+        "play": {
+          "id": "firefly_scout",
+          "name": "萤巡",
+          "cost": 1
+        },
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 8,
+            "shield": 1,
+            "sigil": 2,
+            "wick": 1
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 0,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 10,
+        "turn": 5,
+        "key": 1,
+        "hand": [
+          "star_spring",
+          "mirror_tide",
+          "long_night_lamp"
+        ],
+        "play": {
+          "id": "star_spring",
+          "name": "星泉",
+          "cost": 1
+        },
+        "after": {
+          "turn": 5,
+          "active": "you",
+          "you": {
+            "hp": 8,
+            "shield": 1,
+            "sigil": 4,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 0,
+            "sigil": 1,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 11,
+        "turn": 5,
+        "key": "E",
+        "hand": [
+          "mirror_tide",
+          "long_night_lamp"
+        ],
+        "reply": [
+          "firefly_scout",
+          "mirror_tide",
+          "mirror_tide"
+        ],
+        "after": {
+          "turn": 7,
+          "active": "you",
+          "you": {
+            "hp": 6,
+            "shield": 0,
+            "sigil": 4,
+            "wick": 5
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 17,
+            "sigil": 2,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 12,
+        "turn": 7,
+        "key": 1,
+        "hand": [
+          "mirror_tide",
+          "long_night_lamp",
+          "candle_guard"
+        ],
+        "play": {
+          "id": "mirror_tide",
+          "name": "镜潮护幕",
+          "cost": 2
+        },
+        "after": {
+          "turn": 7,
+          "active": "you",
+          "you": {
+            "hp": 6,
+            "shield": 8,
+            "sigil": 4,
+            "wick": 3
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 17,
+            "sigil": 2,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 13,
+        "turn": 7,
+        "key": 1,
+        "hand": [
+          "long_night_lamp",
+          "candle_guard"
+        ],
+        "play": {
+          "id": "long_night_lamp",
+          "name": "长夜灯",
+          "cost": 3
+        },
+        "after": {
+          "turn": 7,
+          "active": "you",
+          "you": {
+            "hp": 6,
+            "shield": 8,
+            "sigil": 3,
+            "wick": 0
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 4,
+            "sigil": 2,
+            "wick": 0
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 14,
+        "turn": 7,
+        "key": "E",
+        "hand": [
+          "candle_guard"
+        ],
+        "reply": [
+          "candle_guard",
+          "spark_slash",
+          "star_spring"
+        ],
+        "after": {
+          "turn": 9,
+          "active": "you",
+          "you": {
+            "hp": 6,
+            "shield": 0,
+            "sigil": 3,
+            "wick": 5
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 5,
+            "sigil": 4,
+            "wick": 2
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 15,
+        "turn": 9,
+        "key": 1,
+        "hand": [
+          "candle_guard",
+          "star_spring"
+        ],
+        "play": {
+          "id": "candle_guard",
+          "name": "烛鳞守",
+          "cost": 1
+        },
+        "after": {
+          "turn": 9,
+          "active": "you",
+          "you": {
+            "hp": 6,
+            "shield": 4,
+            "sigil": 3,
+            "wick": 4
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 5,
+            "sigil": 4,
+            "wick": 2
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 16,
+        "turn": 9,
+        "key": 1,
+        "hand": [
+          "star_spring"
+        ],
+        "play": {
+          "id": "star_spring",
+          "name": "星泉",
+          "cost": 1
+        },
+        "after": {
+          "turn": 9,
+          "active": "you",
+          "you": {
+            "hp": 6,
+            "shield": 4,
+            "sigil": 5,
+            "wick": 3
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 5,
+            "sigil": 4,
+            "wick": 2
+          },
+          "winner": null,
+          "endReason": null
+        }
+      },
+      {
+        "step": 17,
+        "turn": 9,
+        "key": "E",
+        "hand": [],
+        "reply": [
+          "long_night_lamp"
+        ],
+        "after": {
+          "turn": 10,
+          "active": "rival",
+          "you": {
+            "hp": 0,
+            "shield": 0,
+            "sigil": 5,
+            "wick": 3
+          },
+          "rival": {
+            "hp": 3,
+            "shield": 0,
+            "sigil": 3,
+            "wick": 2
+          },
+          "winner": "rival",
+          "endReason": "ko"
+        }
+      }
+    ],
+    "final": {
+      "turn": 10,
+      "active": "rival",
+      "you": {
+        "hp": 0,
+        "shield": 0,
+        "sigil": 5,
+        "wick": 3
+      },
+      "rival": {
+        "hp": 3,
+        "shield": 0,
+        "sigil": 3,
+        "wick": 2
+      },
+      "winner": "rival",
+      "endReason": "ko"
+    }
+  }
+]

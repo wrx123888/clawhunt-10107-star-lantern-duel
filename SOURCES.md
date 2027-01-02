@@ -1,18 +1,18 @@
 # SOURCES.md · PIK10107 来源、许可与逐文件 SHA-256
 
-本包所有内容均为 本题原创材料或本题的实测输出（2026-12 首版，2027-01-02 复核）；不含任何第三方图片、字体、音频、代码库、
+本包所有内容均为本题原创材料或本题的实测输出（2026-12 首版，2027-01-02 复核）；不含任何第三方图片、字体、音频、代码库、
 数据或真实个人资料，也不含外部网络请求。`SOURCES.md` 的“来源”是可核查的生成方式记录；
 `reference/` 的可运行代码与 `assets/input/` 的输入素材是在公开任务要求下自行设计的虚构游戏。
 **许可总则：** 代码（`reference/js/*.js`、`starter/**`、`tests/*.mjs`、`tests/ui_smoke.py`、
-`tools/*.py`、`package.json`）为 MIT；题面、文档、数据、图形、截图等原创材料为 CC0 1.0（含训练、评测、
+`tools/*.py`、`tools/*.mjs`、`package.json`）为 MIT；题面、文档、数据、图形、截图等原创材料为 CC0 1.0（含训练、评测、
 改写、再发布）。完整条款见 [LICENSE](LICENSE)。
 
 | 路径 | 来源 / 生成方式 | 许可 | SHA-256（当前文件） |
 |---|---|---|---|
 | `.gitattributes` | 本次原创的复核说明及文件属性 | CC0-1.0 | `705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da` |
 | `.gitignore` | 本次原创文档/交付说明 | CC0-1.0 | `fd1fd0afce1433e12a815e4be883769d2c326a9a9c52eae2ae2d6f736e057f51` |
-| `LICENSE` | 本次原创文档/交付说明 | CC0-1.0 | `8ec60482d74899d52dcb3355b4c2f02182fed4f38d09359f9e8bbe2ba49a6a40` |
-| `README.md` | 本次原创文档/交付说明 | CC0-1.0 | `3ac4566a224e69e74f49198b1047d980e0b3fd852ccb3f8721e88405c0fbcd71` |
+| `LICENSE` | 本次原创文档/交付说明 | CC0-1.0 | `5628eee9c3d93e4a7bc294bf4ec9025ef2d41583946974117c37411827cccae5` |
+| `README.md` | 本次原创文档/交付说明 | CC0-1.0 | `443911f8fc547d5a2c5b14089052dc21a5989571fc4490b203c4e79ef7c28180` |
 | `acceptance-matrix.md` | 本次原创文档/交付说明 | CC0-1.0 | `1902e265603a9cd9af3e3c55976f907edfe00364035f9d9b7427f51d50e933cc` |
 | `assets/input/README.md` | 本次为 PIK10107 原创编写的虚构输入素材（含程序生成 SVG）；非第三方素材 | CC0-1.0 | `98567909559ec84f9b7d7780fc2f606004356bec36f2989e451c0ab7ad48325f` |
 | `assets/input/card-sheet.csv` | 本次为 PIK10107 原创编写的虚构输入素材（含程序生成 SVG）；非第三方素材 | CC0-1.0 | `3f39542277833912bfbd29941139923174ed7f27550e40ef3889294c5466d4c4` |
@@ -30,6 +30,7 @@
 | `docs/raw/recheck-20270102/node22/tests.tap` | 本题在干净副本中的运行输出，见 docs/recheck.md | CC0-1.0（原创部分） | `cd0acb13231058ca5ff0a28e0c2813e6651fe9cad5951fdc6b82e7b5aa584f00` |
 | `docs/raw/recheck-20270102/node26/clean.json` | 本题在干净副本中的运行输出，见 docs/recheck.md | CC0-1.0（原创部分） | `d68e220b597ceb288a8c152eeb2f587cfbf3dbda43d96dea5e73e3293a155991` |
 | `docs/raw/recheck-20270102/node26/tests.tap` | 本题在干净副本中的运行输出，见 docs/recheck.md | CC0-1.0（原创部分） | `864f179c6c6be4953e9afd1543270b515474d27b908ee68c9d7ace73257f8e3d` |
+| `docs/raw/recheck-20270102/rounds.json` | 本题在干净副本中的运行输出，见 docs/recheck.md | CC0-1.0（原创部分） | `6add0f08f53db9b1ee07a6d2681d8898f02bfa1167e306eaa557e9a1c81c3319` |
 | `docs/raw/screenshots/01-start.png` | 真实 Chrome 159 运行本包 reference 后由 tests/ui_smoke.py 截取；纯原创画面 | CC0-1.0 | `97179c04d8b5f51910a16aae90cc18f31b8e0e84b605532877b101f24f17bdec` |
 | `docs/raw/screenshots/02-rules.png` | 真实 Chrome 159 运行本包 reference 后由 tests/ui_smoke.py 截取；纯原创画面 | CC0-1.0 | `9b241c237d8d1472bf403788b80b742c75d159e44069f07d68f9987ba882af15` |
 | `docs/raw/screenshots/03-opening-seed-1.png` | 真实 Chrome 159 运行本包 reference 后由 tests/ui_smoke.py 截取；纯原创画面 | CC0-1.0 | `5b4eb6c182e69a85afc1f2b3fee5459cf939743646fb057b895af7bc8c97b5aa` |
@@ -39,10 +40,10 @@
 | `docs/raw/screenshots/07-mobile.png` | 真实 Chrome 159 运行本包 reference 后由 tests/ui_smoke.py 截取；纯原创画面 | CC0-1.0 | `b4a1467ed8c027ec5da569e78b4b4cef26ea26311946222c23a43df1fb8d193b` |
 | `docs/raw/ui-smoke.json` | 由本包测试/脚本实际运行生成；见 docs/verification.md 命令 | CC0-1.0 | `ba1936c37452ff51be4297e4bcd94ed0a85cb64ea5b5e6471c60ba55ff3222b1` |
 | `docs/raw/verify-bundle.txt` | 原版验证器历史输出，完整保留 | CC0-1.0（原创部分） | `8ba0c1d339b49fa89f2f3a590a65a9fd848e355949abc2d8cf8d4e49a9da4770` |
-| `docs/recheck.md` | 本次原创的复核说明及文件属性 | CC0-1.0 | `d500afe64773d6d00c7afd89e64304ddd15b2c6411dade7ab7221395723df836` |
+| `docs/recheck.md` | 本次原创的复核说明及文件属性 | CC0-1.0 | `38578c65b15f94521a7eee65f67e5013ec991f1292b282e347262393438e4f8e` |
 | `docs/reference-guide.md` | 本次原创文档/交付说明 | CC0-1.0 | `9378d70cdd10a3afde5e4af9888c61bf03c36420cd72885a18b1b392e8742030` |
 | `docs/verification.md` | 本次原创文档/交付说明 | CC0-1.0 | `a912d95365d52507874882a0f7efd882c9c9842a07b4118bfd00fb02cf44f521` |
-| `evidence-index.json` | 本次原创文档/交付说明 | CC0-1.0 | `862fa1c600ebfc13404883a56903cda968a975eef4817d08e7cca196c363a597` |
+| `evidence-index.json` | 本次原创文档/交付说明 | CC0-1.0 | `eed3127c6f667e6816ec8634d0c9e0317ace1c28dd5686c6817693be9c89ea67` |
 | `package.json` | 本次原创文档/交付说明 | MIT | `074d36812cbbd72a0daca04d1e9c8c11c8b7bfa5b43dc9183e7e9d5ba8c4d485` |
 | `reference/index.html` | 本次原创参考成品代码/样式/页面 | CC0-1.0 | `f09d2e4473b66cf606b5388d11962b5e492aa56f2e426f524c9aeb9fedd7c9b1` |
 | `reference/js/ai.js` | 本次原创参考成品代码/样式/页面 | MIT | `6c74411c4af78c80e0c7bae99e25e897591d0f46922df730fba86ddb34e1fd28` |
@@ -66,9 +67,10 @@
 | `tests/stats.mjs` | 本次原创验证/构建工具代码 | MIT | `318f59f92e852c16c539b4c9b34924b07fbc73d2c8a3388ff38d1f6f384d1212` |
 | `tests/ui_smoke.py` | 本次原创验证/构建工具代码 | MIT | `6cd40688eda3c67d80356f7176d9cb536c7d4d65909685b73f6a72ac62c8329a` |
 | `tools/check_clean.py` | 本次原创的干净复核与逻辑回归代码 | MIT | `a1e8aeef0e6be69ff8a37b409f9517039a26e67332849f9c0a78c0d9d5bf84f6` |
-| `tools/make_evidence_index.py` | 本次原创验证/构建工具代码 | MIT | `f8590fdbc7e2f38850daa7f96e1cdec2f1cc928e17439a959347e6d36165f94e` |
+| `tools/make_evidence_index.py` | 本次原创验证/构建工具代码 | MIT | `3d73a0f7e3f7111ac2eb084740472f347611a8673211431684562db713541c7d` |
 | `tools/make_manifest.py` | 本次原创验证/构建工具代码 | MIT | `0202263a13b3f28bbb2b3df1e7d04acb1893a0fb830b7fc4f67df1827ced1841` |
-| `tools/verify_bundle.py` | 本次原创验证/构建工具代码 | MIT | `da7ea7e496b4083b136e79154b81be4a38d140f10e3eb5fda9e8d2358ca5264b` |
+| `tools/replay_rounds.mjs` | 本次原创的干净复核与逻辑回归代码 | MIT | `f6627b1da71c92fc037188217f15addc7b786626b48197f7f13dbd353b5f48e6` |
+| `tools/verify_bundle.py` | 本次原创验证/构建工具代码 | MIT | `657743a6ded487314daaf0c2f969e8656a90e46898bb53b3b5840d71fb0477e4` |
 
 `MANIFEST.sha256` 覆盖本表与其余全部交付文件，排除自身和未交付的内部缓存。本表排除自身与清单以避免循环哈希。历史验证器输出也已纳入清单。CC0 许可仅适用于原创部分，运行工具本身不随包分发。权利范围见 `LICENSE`。
 

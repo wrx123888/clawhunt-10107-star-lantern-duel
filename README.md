@@ -22,6 +22,15 @@ python -m http.server 8765 --bind 127.0.0.1 --directory reference
 - 目标：把“潮影”的生命降到 0。每个自己的回合开始回满灯芯、抽 1 张、重置护盾与回合内三灯和鸣计数；到第 24
   回合结束按生命 → 护盾 → 星印裁决。
 
+## 复核两局的每一步
+
+解压整个仓库，用 Node 22 或更新版本运行 `node tools/replay_rounds.mjs`。不需要浏览器、npm 安装或服务器。程序读取两份 TAP，核对玩家输入，调用成品的规则与对手策略，比较 23 次输入后的状态和 [逐步记录](docs/raw/recheck-20270102/rounds.json)。[回放源码](tools/replay_rounds.mjs) 与 [采样说明](docs/recheck.md) 可直接检查。以下生命值依次为织星、潮影。
+
+| 种子 | 玩家操作 | 终局 |
+|---|---|---|
+| `seed-1` | `2 E 1 E 3 1` | 回合 5，11 / 0，胜 |
+| `PIK10107` | `1 1 E 3 4 E 4 1 3 1 E 1 1 E 1 1 E` | 回合 10，0 / 3，负 |
+
 ## 内容清单
 
 | 目录 | 内容 |
@@ -75,7 +84,7 @@ python -X utf8 tools/check_clean.py
 │  └─ js/core.js  js/ai.js  js/app.js
 ├─ starter/                   ← 可选空白脚手架
 ├─ tests/                     ← 自动化与 UI 冒烟
-├─ tools/verify_bundle.py  tools/make_manifest.py
+├─ tools/verify_bundle.py  tools/check_clean.py  tools/replay_rounds.mjs
 ├─ docs/…                     ← 过程、验证、原始日志、截图
 └─ review/…                   ← 内部自评
 ```
@@ -84,7 +93,7 @@ python -X utf8 tools/check_clean.py
 
 - 所有代码、规则、题目叙事、文本、种子与图形由本次生成 / 手写；无第三方图片、字体、音频、
   外部网络请求、账户、真实用户数据、有效凭证或个人隐私。无真实业务上线、无付费模型/API。
-- **代码**（`reference/js/*.js`、`tests/*.mjs`、`tests/ui_smoke.py`、`tools/*.py`、`starter/*`）
+- **代码**（`reference/js/*.js`、`tests/*.mjs`、`tests/ui_smoke.py`、`tools/*.py`、`tools/*.mjs`、`starter/*`）
   采用 MIT；**题面、文档、图形、数据/卡表**采用 CC0 1.0（允许训练、评测、改写加工）。
   逐文件来源、许可证、生成方式与 SHA-256 见 [`SOURCES.md`](SOURCES.md)；
   统一定稿哈希见 [`MANIFEST.sha256`](MANIFEST.sha256)。

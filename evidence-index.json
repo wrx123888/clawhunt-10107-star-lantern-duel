@@ -15,11 +15,23 @@
         ".gitattributes"
       ],
       "sha256": {
-        "docs/recheck.md": "d500afe64773d6d00c7afd89e64304ddd15b2c6411dade7ab7221395723df836",
+        "docs/recheck.md": "38578c65b15f94521a7eee65f67e5013ec991f1292b282e347262393438e4f8e",
         "tools/check_clean.py": "a1e8aeef0e6be69ff8a37b409f9517039a26e67332849f9c0a78c0d9d5bf84f6",
         "tests/controller.test.mjs": "e3bbec7100d2fec01816d2f646f7410dce8ac951d3dc6f7a372c771314bb1e4d",
         "tests/edge.test.mjs": "091281df1588b3c0eb3b9c707b85de750661646e9fa323e7d1de78bb6ffa3d13",
         ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      }
+    },
+    {
+      "id": "EV-ROUNDS",
+      "claim": "固定输入逐步核对胜负两局",
+      "paths": [
+        "tools/replay_rounds.mjs",
+        "docs/raw/recheck-20270102/rounds.json"
+      ],
+      "sha256": {
+        "tools/replay_rounds.mjs": "f6627b1da71c92fc037188217f15addc7b786626b48197f7f13dbd353b5f48e6",
+        "docs/raw/recheck-20270102/rounds.json": "6add0f08f53db9b1ee07a6d2681d8898f02bfa1167e306eaa557e9a1c81c3319"
       }
     },
     {
@@ -337,9 +349,9 @@
         "tools/make_evidence_index.py"
       ],
       "sha256": {
-        "tools/verify_bundle.py": "da7ea7e496b4083b136e79154b81be4a38d140f10e3eb5fda9e8d2358ca5264b",
+        "tools/verify_bundle.py": "657743a6ded487314daaf0c2f969e8656a90e46898bb53b3b5840d71fb0477e4",
         "tools/make_manifest.py": "0202263a13b3f28bbb2b3df1e7d04acb1893a0fb830b7fc4f67df1827ced1841",
-        "tools/make_evidence_index.py": "f8590fdbc7e2f38850daa7f96e1cdec2f1cc928e17439a959347e6d36165f94e"
+        "tools/make_evidence_index.py": "3d73a0f7e3f7111ac2eb084740472f347611a8673211431684562db713541c7d"
       }
     },
     {
@@ -350,7 +362,7 @@
         "LICENSE"
       ],
       "sha256": {
-        "LICENSE": "8ec60482d74899d52dcb3355b4c2f02182fed4f38d09359f9e8bbe2ba49a6a40"
+        "LICENSE": "5628eee9c3d93e4a7bc294bf4ec9025ef2d41583946974117c37411827cccae5"
       }
     },
     {

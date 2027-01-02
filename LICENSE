@@ -6,7 +6,7 @@ Copyright (c) 2026 PIK10107 Star-Lantern-Duel contributors (original work)
 Code — MIT License
 ------------------
 The following are licensed under the MIT License: `reference/js/*.js`, `tests/*.mjs`,
-`tests/ui_smoke.py`, `tools/*.py`, `starter/**`, and `package.json`.
+`tests/ui_smoke.py`, `tools/*.py`, `tools/*.mjs`, `starter/**`, and `package.json`.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this
 software and associated documentation files (the "Software"), to deal in the Software
